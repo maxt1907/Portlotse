@@ -77,7 +77,7 @@ Each phase = one branch + one PR with green CI. Details in `AGENTS.md`.
 - [x] About page with version, license, AI and trademark notices
 - [x] Publish output without unused languages and symbols
 
-## Phase 8 – Update check (v0.2.0) ✅
+## Phase 8 – Update check ✅
 - [x] Check the latest GitHub release when the app starts with a window, at most once in 24 hours; pre-releases are ignored, errors are only logged
 - [x] Dialog "Version X is available": "Update now", "What's new", "Not now", "Don't show again"
 - [x] "Update now": download the installer, verify its SHA256 file, run it silently, start the app again; the portable version opens the release page
