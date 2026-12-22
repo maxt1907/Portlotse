@@ -1,8 +1,9 @@
 # Test fixtures
 
 - `real/`: real output of usbipd-win 5.3.0 on Windows 11, only with anonymized serial numbers.
-- `github/`: unchanged answers of the GitHub API about the releases of this repository (`releases/latest`, the same before
-  the first release, `releases/tags/nightly`), and the SHA256 file of a release.
+- `github/`: answers of the GitHub API about the releases of this repository (`releases/latest`, the same before the first
+  release, `releases/tags/nightly`), and the SHA256 file of a release. In `release-latest.json`, `body` and
+  `target_commitish` were edited; everything else is unchanged.
 - Everything else is **synthetic**: derived from the usbipd-win source code (tag `v5.3.0`, see [SOURCE.md](SOURCE.md)).
   The format of the synthetic state files is checked against the real capture; the error texts are not validated yet.
 

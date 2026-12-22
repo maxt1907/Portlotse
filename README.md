@@ -2,6 +2,8 @@
 
 A native Windows 11 UI for [usbipd-win](https://github.com/dorssel/usbipd-win): attach USB devices to WSL 2 with one click, see live what is currently attached, and let selected devices attach automatically.
 
+"Portlotse" is German for harbour pilot.
+
 > [!WARNING]
 > **100 % AI-generated.** The code, tests, documentation and screenshots of this project were written entirely by an AI (Claude Code by Anthropic). The maintainer defined the requirements and tested the results but did not review the code line by line.
 > The app runs `usbipd` with administrator rights (for `bind`/`unbind`). **Use at your own risk**, without any warranty. Please report bugs as issues.
