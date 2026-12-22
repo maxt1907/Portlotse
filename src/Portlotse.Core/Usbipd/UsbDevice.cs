@@ -1,7 +1,7 @@
 namespace Portlotse.Core.Usbipd;
 
 /// <summary>
-/// One device from <c>usbipd state</c>. Value equality: two snapshots of the same device are equal
+/// One device from <c>usbipd state</c>, with a few details added. Value equality: two snapshots of the same device are equal
 /// if nothing about it changed.
 /// </summary>
 public sealed record UsbDevice
@@ -15,8 +15,20 @@ public sealed record UsbDevice
     /// <summary>Device name as reported by Windows (may be localized or a comma-separated list for composite devices).</summary>
     public string Description { get; init; } = string.Empty;
 
-    /// <summary>Name to show to the user; the instance ID if Windows reports no name.</summary>
-    public string DisplayName => Description.Length > 0 ? Description : InstanceId;
+    /// <summary>
+    /// Product name reported by the device itself, or <c>null</c>. Not from usbipd; added by
+    /// <see cref="Devices.DeviceDetailsResolver"/>.
+    /// </summary>
+    public string? ReportedName { get; init; }
+
+    /// <summary>Name of the vendor, or <c>null</c> if unknown. Added like <see cref="ReportedName"/>.</summary>
+    public string? Vendor { get; init; }
+
+    /// <summary>
+    /// Name to show unless the user chose one (<see cref="Devices.DeviceAliases"/>): the reported one, then the one from
+    /// Windows, then the instance ID.
+    /// </summary>
+    public string DisplayName => ReportedName ?? (Description.Length > 0 ? Description : InstanceId);
 
     /// <summary>PnP instance ID, upper case. Stable identity of the device.</summary>
     public required string InstanceId { get; init; }

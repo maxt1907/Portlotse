@@ -49,6 +49,10 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
+      # Before the tests, which also check this file.
+      - name: Update the USB vendor names
+        shell: pwsh
+        run: .github/scripts/update-usb-ids.ps1
       - name: Test
         run: dotnet test Portlotse.sln -c Release
       - name: Publish

@@ -25,12 +25,13 @@ public sealed class DeviceAliasesTests : IDisposable
         {
             var aliases = new DeviceAliases(settings);
             aliases.NameOf(Device).Should().Be("USB Serial Converter");
+            aliases.NameOf(Device with { ReportedName = "FT232R USB UART" }).Should().Be("FT232R USB UART");
             aliases.Set(Device.InstanceId, "  Switch console ");
         }
 
         using var reloaded = new SettingsService(SettingsPath);
         var names = new DeviceAliases(reloaded);
-        names.NameOf(Device).Should().Be("Switch console");
+        names.NameOf(Device with { ReportedName = "FT232R USB UART" }).Should().Be("Switch console");
         names.NameOf(AutoAttachRule.CreateFor(Device)).Should().Be("Switch console");
         names.Get(Device.InstanceId.ToLowerInvariant()).Should().Be("Switch console");
     }

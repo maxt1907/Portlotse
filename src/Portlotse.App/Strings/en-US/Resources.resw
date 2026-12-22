@@ -641,7 +641,7 @@ To undo it, choose “Stop sharing (unbind)” in the device menu; this restores
     <comment>Accessible name of the text box</comment>
   </data>
   <data name="Rename_Hint" xml:space="preserve">
-    <value>Leave the field empty to use the name from Windows.</value>
+    <value>Leave the field empty to use the original name.</value>
     <comment>Rename dialog</comment>
   </data>
   <data name="RuleDialog_CreateTitle" xml:space="preserve">
@@ -958,5 +958,20 @@ To undo it, choose “Stop sharing (unbind)” in the device menu; this restores
   </data>
   <data name="UpdateError_InstallerFailed" xml:space="preserve">
     <value>The installer did not finish the update: {0}</value>
+  </data>
+  <data name="DevicesPage_Search.PlaceholderText" xml:space="preserve">
+    <value>Search by name, vendor or VID:PID</value>
+  </data>
+  <data name="DevicesPage_Search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search devices</value>
+  </data>
+  <data name="DevicesPage_NoMatch.Text" xml:space="preserve">
+    <value>No connected device matches the search.</value>
+  </data>
+  <data name="AboutPage_UsbIdsCredit.Text" xml:space="preserve">
+    <value>Vendor names: The USB ID Repository (usb.ids), © Stephen J. Gowdy and contributors, 3-clause BSD License. See THIRD-PARTY-NOTICES.md in the app folder.</value>
+  </data>
+  <data name="AboutPage_UsbIdsLink.Content" xml:space="preserve">
+    <value>The USB ID Repository</value>
   </data>
 </root>

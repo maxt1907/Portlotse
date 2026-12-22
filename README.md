@@ -19,7 +19,8 @@ A native Windows 11 UI for [usbipd-win](https://github.com/dorssel/usbipd-win): 
 - **One click** to attach a device to WSL 2 (it is shared automatically if needed) and to detach it.
 - **Live device list** that follows plugging and unplugging, and shows what is attached to WSL right now.
 - **Auto-attach** per device, also while only the tray icon is there.
-- **Your own names** for devices.
+- **Recognizable names:** the vendor and the name the device reports itself instead of "USB Mass Storage Device", or a name of your own.
+- **Search** by name, vendor or VID:PID.
 - **Update check:** tells you about a new version and installs it with one click.
 - **Setup check:** detects a missing or outdated usbipd-win and offers to install it with winget.
 - **Fits in:** Fluent Design with Mica, light and dark theme, English and German, tray icon, start with Windows.
@@ -81,6 +82,8 @@ If you let Portlotse install usbipd-win, winget downloads it. GitHub's handling 
 - bind, unbind, detach and unbind
 - force share (`bind --force`), which takes the device away from Windows until you unbind it
 - rename, auto-attach this device, copy the instance ID
+
+Devices are shown with your own name if you gave them one, otherwise with the name they report themselves, otherwise with the one from Windows. The search box (Ctrl+F) looks for all of them, the vendor and the VID:PID, also under "Saved, not connected". So you can still find a serial adapter by its Windows name, e.g. `COM3`.
 
 Attaching an input device or hub asks for confirmation first, because Windows can no longer use it.
 
@@ -154,4 +157,4 @@ Releases are created with [release-please](https://github.com/googleapis/release
 
 MIT – see [LICENSE](LICENSE).
 
-The glyph in the app icon is "USB Stick" from [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), © 2020 Microsoft Corporation, MIT License – see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+The glyph in the app icon is "USB Stick" from [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), © 2020 Microsoft Corporation, MIT License. The vendor names come from [The USB ID Repository](https://linux-usb.sourceforge.net/usb-ids.html) (`usb.ids`), © Stephen J. Gowdy and contributors, used under the 3-clause BSD License. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

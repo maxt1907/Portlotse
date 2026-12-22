@@ -84,9 +84,27 @@ Each phase = one branch + one PR with green CI. Details in `AGENTS.md`.
 - [x] Settings: "Check for updates on startup" (on by default), "Check now"
 - [x] README: privacy note; About page: the AI notice is clearly visible
 
+## Phase 9 – Better device names ✅
+- [x] Vendor name from the VID (`usb.ids` from linux-usb.org, bundled, with attribution; updated when a release is built)
+- [x] Product name reported by the device itself instead of generic driver names, with the usbipd description as fallback
+- [x] Alias > reported name > usbipd description in the device list, the tray menu, notifications and rules; second line: vendor · VID:PID · bus ID
+- [x] Search box above the device list (name, alias, vendor, VID:PID; Ctrl+F), also for "Saved, not connected"
+
+## Phase 10 – Polish (planned)
+- [ ] Settings: "Check now" shows a status icon (green checkmark "You're up to date" / info "Version X is available" with "Update now" / warning on error)
+- [ ] Settings: updates section further up, sensible order of the sections
+- [ ] Tray menu: attached devices with "Detach", then up to 5 recently connected, plugged-in devices with "Attach" (confirmation for input devices kept), then "Open", "Pause auto-attach", "Exit"
+- [ ] Installer: license page (MIT) plus notice: 100 % AI-generated, as is without warranty, not affiliated with Microsoft or usbipd-win, requires usbipd-win
+- [ ] Release files `Portlotse-<version>-setup-win-x64.exe` and `Portlotse-<version>-portable-win-x64.zip` (each with `.sha256`), also for nightly; README and update checker adapted
+  - To decide: versions up to this one look for `Portlotse-<version>-win-x64-setup.exe` and find no installer after the rename. Either attach it under the old name, too, for a while, or accept that they open the release page.
+
+## Phase 11 – winget distribution (planned)
+- [ ] winget manifests (`PackageIdentifier` maxt1907.Portlotse, `InstallerType` inno, `Scope` user, usbipd-win as a dependency if supported)
+- [ ] Workflow that submits new versions with winget-releaser (classic PAT in the secret `WINGET_TOKEN`, no pre-releases or nightly builds)
+- [ ] `docs/winget.md`: first submission by hand with wingetcreate
+
 ## After the first release
 - [ ] Verify `v0.1.0`: merge the release pull request → tag, ZIP, installer and SHA256 on the GitHub release
-- [ ] winget manifest
 
 ## Later / ideas
 - More languages

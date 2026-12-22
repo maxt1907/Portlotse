@@ -56,7 +56,7 @@ public sealed partial class ScreenshotService(
     {
         ArgumentNullException.ThrowIfNull(window);
         Directory.CreateDirectory(folder);
-        await WaitUntilReadyAsync();
+        await WaitUntilReadyAsync(window);
         ResizeContent(window);
 
         var language = options.CaptureLanguage == AppLanguage.German ? "de" : "en";
@@ -74,14 +74,15 @@ public sealed partial class ScreenshotService(
         }
     }
 
-    private async Task WaitUntilReadyAsync()
+    /// <summary>The content of the window is loaded and shows the sample devices.</summary>
+    private async Task WaitUntilReadyAsync(MainWindow window)
     {
         var end = DateTimeOffset.UtcNow + ReadyTimeout;
-        while (!prerequisites.IsReady || devices.Devices.Count == 0)
+        while (!window.Root.IsLoaded || !prerequisites.IsReady || devices.Devices.Count == 0)
         {
             if (DateTimeOffset.UtcNow > end)
             {
-                throw new TimeoutException("The sample devices did not appear.");
+                throw new TimeoutException("The window with the sample devices did not appear.");
             }
 
             await Task.Delay(100);

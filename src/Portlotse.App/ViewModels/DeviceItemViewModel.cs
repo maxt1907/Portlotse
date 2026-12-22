@@ -93,9 +93,9 @@ public sealed partial class DeviceItemViewModel : ObservableObject
         StateText = _localizer.Describe(device.State);
 
         var parts = new List<string>(3);
-        if (!string.Equals(Name, device.DisplayName, StringComparison.Ordinal))
+        if (device.Vendor is { } vendor)
         {
-            parts.Add(device.DisplayName);
+            parts.Add(vendor);
         }
 
         if (device.VidPid is { } vidPid)

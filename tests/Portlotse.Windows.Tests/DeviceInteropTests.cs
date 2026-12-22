@@ -36,4 +36,14 @@ public class DeviceInteropTests
 
         info.Should().BeNull();
     }
+
+    [Theory]
+    [InlineData(@"HTREE\ROOT\0")]
+    [InlineData(@"USB\VID_0000&PID_0000\NONE")]
+    public async Task Device_without_a_reported_name(string instanceId)
+    {
+        var name = await new ReportedNameProvider().GetAsync(instanceId, TestContext.Current.CancellationToken);
+
+        name.Should().BeNull();
+    }
 }

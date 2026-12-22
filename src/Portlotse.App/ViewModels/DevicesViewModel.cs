@@ -39,6 +39,8 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     private readonly Dictionary<string, DeviceItemViewModel> _items = new(DeviceDiff.KeyComparer);
     private CancellationTokenSource? _removeOperation;
     private bool _showAllSaved;
+    private bool _wasSearching;
+    private bool _wasSavedExpanded;
     private bool _isReadError;
     private bool _hasRead;
     private bool _wasReady;
@@ -84,20 +86,37 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
         Sync();
     }
 
+    /// <summary>
+    /// Filter of <see cref="Devices"/> and <see cref="SavedDevices"/>. <see cref="AttachedDevices"/> always shows
+    /// everything that is attached.
+    /// </summary>
+    [ObservableProperty]
+    public partial string SearchText { get; set; } = string.Empty;
+
+    private bool IsSearching => !string.IsNullOrWhiteSpace(SearchText);
+
+    /// <summary>Devices are plugged in, but the search finds none of them.</summary>
+    [ObservableProperty]
+    public partial bool HasNoMatch { get; private set; }
+
     /// <summary>The devices that are plugged in.</summary>
     public ObservableCollection<DeviceItemViewModel> Devices { get; } = [];
 
-    /// <summary>The subset of <see cref="Devices"/> that is attached to WSL (same instances).</summary>
+    /// <summary>The devices attached to WSL (the same rows as in <see cref="Devices"/>).</summary>
     public ObservableCollection<DeviceItemViewModel> AttachedDevices { get; } = [];
 
     /// <summary>
     /// Shared devices that are not plugged in, most recently seen first; limited to
-    /// <see cref="DeviceGroups.SavedLimit"/> until the user asks for all.
+    /// <see cref="DeviceGroups.SavedLimit"/> until the user asks for all or searches.
     /// </summary>
     public ObservableCollection<DeviceItemViewModel> SavedDevices { get; } = [];
 
     [ObservableProperty]
     public partial bool HasSaved { get; private set; }
+
+    /// <summary>Expanded while searching, so the matches are visible.</summary>
+    [ObservableProperty]
+    public partial bool IsSavedExpanded { get; set; }
 
     [ObservableProperty]
     public partial string SavedHeader { get; private set; } = string.Empty;
@@ -112,7 +131,8 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(CanRemoveAllSaved))]
     public partial bool IsRemovingSaved { get; private set; }
 
-    public bool CanRemoveAllSaved => !IsRemovingSaved;
+    /// <summary>Not while searching: it removes all shares, not only those shown.</summary>
+    public bool CanRemoveAllSaved => !IsRemovingSaved && !IsSearching;
 
     /// <summary>Whether attaching is possible right now ("Waiting for WSL").</summary>
     [ObservableProperty]
@@ -162,7 +182,7 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
 
     public bool HasRule(UsbDevice device) => Rules.Find(device) is not null;
 
-    /// <summary>The user's name for the device, or the one from Windows.</summary>
+    /// <summary>The user's name for the device, or its original one.</summary>
     internal string NameOf(UsbDevice device) => _aliases.NameOf(device);
 
     /// <summary>If the check fails, the user is asked to be on the safe side.</summary>
@@ -361,6 +381,23 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void CancelRemoveAllSaved() => _removeOperation?.Cancel();
 
+    partial void OnSearchTextChanged(string value)
+    {
+        if (_wasSearching != IsSearching)
+        {
+            _wasSearching = IsSearching;
+            if (IsSearching)
+            {
+                _wasSavedExpanded = IsSavedExpanded;
+            }
+
+            IsSavedExpanded = IsSearching || _wasSavedExpanded;
+            OnPropertyChanged(nameof(CanRemoveAllSaved));
+        }
+
+        Sync();
+    }
+
     [RelayCommand]
     private void ShowAllSaved()
     {
@@ -469,18 +506,22 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
             _items[saved.Device.InstanceId].SetLastSeen(saved.LastSeen);
         }
 
-        var shown = _showAllSaved ? groups.Saved : groups.Saved.Take(DeviceGroups.SavedLimit);
-        CollectionSync.Apply(Devices, Rows(groups.Connected));
+        var savedMatches = groups.Saved.Where(s => IsMatch(s.Device)).ToList();
+        var shown = _showAllSaved || IsSearching ? savedMatches : savedMatches.Take(DeviceGroups.SavedLimit);
+        CollectionSync.Apply(Devices, Rows(groups.Connected.Where(IsMatch)));
         CollectionSync.Apply(AttachedDevices, Rows(groups.Attached));
         CollectionSync.Apply(SavedDevices, Rows(shown.Select(s => s.Device)));
 
-        IsEmpty = _hasRead && Devices.Count == 0;
+        IsEmpty = _hasRead && groups.Connected.Count == 0;
+        HasNoMatch = groups.Connected.Count > 0 && Devices.Count == 0;
         HasNothingAttached = AttachedDevices.Count == 0;
-        HasSaved = groups.Saved.Count > 0;
-        SavedHeader = _localizer.Format("Devices_SavedHeader", groups.Saved.Count);
-        HasMoreSaved = SavedDevices.Count < groups.Saved.Count;
-        ShowAllSavedText = _localizer.Format("Devices_ShowAllSaved", groups.Saved.Count);
+        HasSaved = savedMatches.Count > 0;
+        SavedHeader = _localizer.Format("Devices_SavedHeader", savedMatches.Count);
+        HasMoreSaved = SavedDevices.Count < savedMatches.Count;
+        ShowAllSavedText = _localizer.Format("Devices_ShowAllSaved", savedMatches.Count);
     }
+
+    private bool IsMatch(UsbDevice device) => DeviceSearch.Matches(SearchText, device, _aliases.Get(device.InstanceId));
 
     private List<DeviceItemViewModel> Rows(IEnumerable<UsbDevice> devices) => devices.Select(d => _items[d.InstanceId]).ToList();
 

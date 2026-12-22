@@ -12,15 +12,21 @@ public sealed partial class DeviceStateService : IDisposable
 {
     private readonly IUsbipdClient _client;
     private readonly LastSeenStore? _lastSeen;
+    private readonly DeviceDetailsResolver? _details;
     private readonly ILogger<DeviceStateService> _logger;
     private readonly SemaphoreSlim _refreshGate = new(1, 1);
     private readonly Lock _lock = new();
     private IReadOnlyList<UsbDevice> _devices = [];
 
-    public DeviceStateService(IUsbipdClient client, LastSeenStore? lastSeen = null, ILogger<DeviceStateService>? logger = null)
+    public DeviceStateService(
+        IUsbipdClient client,
+        LastSeenStore? lastSeen = null,
+        DeviceDetailsResolver? details = null,
+        ILogger<DeviceStateService>? logger = null)
     {
         _client = client ?? throw new ArgumentNullException(nameof(client));
         _lastSeen = lastSeen;
+        _details = details;
         _logger = logger ?? NullLogger<DeviceStateService>.Instance;
     }
 
@@ -46,7 +52,7 @@ public sealed partial class DeviceStateService : IDisposable
     public UsbDevice? Find(string instanceId) =>
         Devices.FirstOrDefault(d => DeviceDiff.KeyComparer.Equals(d.InstanceId, instanceId));
 
-    /// <summary>Reads <c>usbipd state</c> and applies it.</summary>
+    /// <summary>Reads <c>usbipd state</c>, adds the details of the devices and applies it.</summary>
     /// <exception cref="UsbipdException">usbipd failed; the current list is kept.</exception>
     public async Task<DeviceChangeSet> RefreshAsync(CancellationToken cancellationToken)
     {
@@ -54,6 +60,11 @@ public sealed partial class DeviceStateService : IDisposable
         try
         {
             var devices = await _client.GetStateAsync(cancellationToken).ConfigureAwait(false);
+            if (_details is not null)
+            {
+                devices = await _details.AddDetailsAsync(devices, cancellationToken).ConfigureAwait(false);
+            }
+
             return Apply(devices);
         }
         finally

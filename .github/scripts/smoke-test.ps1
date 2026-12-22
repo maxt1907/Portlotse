@@ -110,7 +110,7 @@ $select = [System.Windows.Automation.SelectionItemPattern]::Pattern
 $invoke = [System.Windows.Automation.InvokePattern]::Pattern
 
 try {
-    foreach ($asset in 'Assets/app-icon.ico', 'Assets/app-icon-48.png', 'THIRD-PARTY-NOTICES.md', 'RestartAgent.exe') {
+    foreach ($asset in 'Assets/app-icon.ico', 'Assets/app-icon-48.png', 'Assets/usb.ids', 'THIRD-PARTY-NOTICES.md', 'RestartAgent.exe') {
         Assert (Test-Path (Join-Path $AppFolder $asset)) "$asset is part of the app"
     }
 
@@ -123,6 +123,23 @@ try {
     Wait-Until { (Get-Log) -match 'Tray icon shown' } 'tray icon is shown'
     $null = Find-Element (Get-Window $app) $byName 'Connected devices'
     Save-Screenshot 'devices'
+
+    Write-Host '--- demo: search'
+    $null = Find-Element (Get-Window $app) $byName 'Arduino Uno'
+    $null = Find-Element (Get-Window $app) $byName ('Arduino SA · 2341:0043 · Bus ID 1-2')
+    $box = (Find-Element (Get-Window $app) $byId 'DeviceSearch').FindFirst('Descendants',
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit))
+    (Find-Element (Get-Window $app) $byName 'Refresh device list').SetFocus()
+    [System.Windows.Forms.SendKeys]::SendWait('^f')
+    Wait-Until { $box.Current.HasKeyboardFocus } 'Ctrl+F goes to the search box'
+    [System.Windows.Forms.SendKeys]::SendWait('qinheng')
+    # Under "Saved, not connected", which is collapsed otherwise.
+    $null = Find-Element (Get-Window $app) $byName 'USB Serial'
+    $null = Find-Element (Get-Window $app) $byName 'No connected device matches the search.'
+    Start-Sleep -Seconds 1
+    Save-Screenshot 'search'
+    $box.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('')
+    $null = Find-Element (Get-Window $app) $byName 'Arduino Uno'
 
     $window = Get-Window $app
     [void][Native.User32]::ShowWindow($window, 6)
@@ -207,7 +224,7 @@ try {
     Wait-Window $app
     (Find-InApp $app $byId 'AutoAttachItem').GetCurrentPattern($select).Select()
     (Find-InApp $app $byId 'AddRule').GetCurrentPattern($invoke).Invoke()
-    (Find-InApp $app $byName 'Arduino Uno (COM4)').GetCurrentPattern($invoke).Invoke()
+    (Find-InApp $app $byName 'Arduino Uno').GetCurrentPattern($invoke).Invoke()
     (Find-InApp $app $byId 'RuleName').GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('Test board')
     Start-Sleep -Seconds 1
     Save-Screenshot 'rule-editor'

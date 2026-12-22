@@ -21,4 +21,6 @@ public sealed class AboutViewModel
     public Uri UsbipdUri { get; } = AppInfo.UsbipdUri;
 
     public Uri FluentIconsUri { get; } = AppInfo.FluentIconsUri;
+
+    public Uri UsbIdsUri { get; } = AppInfo.UsbIdsUri;
 }
