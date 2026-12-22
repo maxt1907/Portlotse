@@ -39,20 +39,19 @@ function Start-App {
     $process
 }
 
-# The installer continues in a second process with the wizard.
-function Find-InWizard($type, [string] $name) {
-    $condition = [System.Windows.Automation.AndCondition]::new(
-        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, $type),
-        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::IsOffscreenProperty, $false))
+# The installer continues in a second process with the wizard. Without a type, everything visible is searched: the texts of
+# Inno Setup are not reported as texts.
+function Find-InWizard([string] $name, $type) {
+    $visible = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::IsOffscreenProperty, $false)
     for ($i = 0; $i -lt 100; $i++) {
-        foreach ($window in [System.Windows.Automation.AutomationElement]::RootElement.FindAll('Children', $setupWindow)) {
-            $found = $window.FindAll('Descendants', $condition) | Where-Object { $_.Current.Name -like $name } | Select-Object -First 1
-            if ($found) { return $found }
-        }
+        $all = [System.Windows.Automation.AutomationElement]::RootElement.FindAll('Children', $setupWindow) |
+            ForEach-Object { $_.FindAll('Descendants', $visible) }
+        $found = $all | Where-Object { $_.Current.Name -like $name -and (-not $type -or $_.Current.ControlType -eq $type) } | Select-Object -First 1
+        if ($found) { return $found }
         Start-Sleep -Milliseconds 200
     }
-    $names = [System.Windows.Automation.AutomationElement]::RootElement.FindAll('Descendants', $condition) | ForEach-Object { $_.Current.Name }
-    throw "FAILED: '$name' is not in the wizard. There are: $($names -join ' | ')"
+    $all | ForEach-Object { Write-Host "$($_.Current.ControlType.ProgrammaticName) $($_.Current.ClassName): $($_.Current.Name)" }
+    throw "FAILED: '$name' is not in the wizard"
 }
 
 try {
@@ -61,9 +60,9 @@ try {
     $type = [System.Windows.Automation.ControlType]
     $setupWindow = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty, 'TWizardForm')
     $wizard = Start-Process $Setup -ArgumentList '/LANG=de' -PassThru
-    (Find-InWizard $type::RadioButton '*akzeptiere*').GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
-    (Find-InWizard $type::Button 'Weiter*').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-    $notice = (Find-InWizard $type::Text '*KI-generiert*').Current.Name
+    (Find-InWizard '*akzeptiere*' $type::RadioButton).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    (Find-InWizard 'Weiter*' $type::Button).GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    $notice = (Find-InWizard '*KI-generiert*').Current.Name
     foreach ($part in '100 %', 'ohne jede Gewährleistung', 'Microsoft', 'usbipd-win 5.0') {
         Assert ($notice.Contains($part)) "the notice contains '$part'"
     }
