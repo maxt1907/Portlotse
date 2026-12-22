@@ -96,7 +96,7 @@ public sealed partial class AutoAttachViewModel : ObservableObject, IDisposable
             }
 
             var device = _devices.Devices.FirstOrDefault(rule.Matches);
-            item.Update(rule, _aliases.NameOf(rule, device), _autoAttach.GetState(rule.Id), settings.AutoAttachPaused);
+            item.Update(rule, _aliases.NameOf(rule, device), device?.Vendor, _autoAttach.GetState(rule.Id), settings.AutoAttachPaused);
             rows.Add(item);
         }
 

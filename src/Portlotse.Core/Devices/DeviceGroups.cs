@@ -28,7 +28,7 @@ public sealed record DeviceGroups(
             .Where(d => !d.IsConnected && !d.IsAttached)
             .Select(d => new SavedDevice(d, lastSeen(d.InstanceId)))
             .OrderByDescending(s => s.LastSeen ?? DateTimeOffset.MinValue)
-            .ThenBy(s => s.Device.Description, StringComparer.CurrentCultureIgnoreCase)
+            .ThenBy(s => s.Device.DisplayName, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(s => s.Device.InstanceId, StringComparer.Ordinal)
             .ToList();
         return new DeviceGroups(connected.Where(d => d.IsAttached).ToList(), connected, saved);

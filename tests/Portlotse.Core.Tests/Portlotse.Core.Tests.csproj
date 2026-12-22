@@ -19,5 +19,6 @@
   <ItemGroup>
     <!-- Real usbipd output captured on Windows (see AGENTS.md). -->
     <None Include="..\Fixtures\**\*" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\usb.ids" Link="usb.ids" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

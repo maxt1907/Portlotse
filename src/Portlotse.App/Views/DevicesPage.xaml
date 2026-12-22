@@ -21,11 +21,26 @@
 
         <Grid ColumnSpacing="12">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock x:Uid="DevicesPage_Header" Style="{ThemeResource TitleTextBlockStyle}" />
-            <Button x:Uid="DevicesPage_Refresh" Grid.Column="1" Command="{x:Bind ViewModel.RefreshCommand}" />
+            <AutoSuggestBox
+                x:Name="SearchBox"
+                x:Uid="DevicesPage_Search"
+                Grid.Column="1"
+                MaxWidth="400"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                AutomationProperties.AutomationId="DeviceSearch"
+                QueryIcon="Find"
+                Text="{x:Bind ViewModel.SearchText, Mode=TwoWay}">
+                <AutoSuggestBox.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="OnSearchInvoked" />
+                </AutoSuggestBox.KeyboardAccelerators>
+            </AutoSuggestBox>
+            <Button x:Uid="DevicesPage_Refresh" Grid.Column="2" VerticalAlignment="Center" Command="{x:Bind ViewModel.RefreshCommand}" />
         </Grid>
 
         <InfoBar
@@ -192,8 +207,15 @@
                         Style="{ThemeResource BodyTextBlockStyle}"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
+                    <TextBlock
+                        x:Uid="DevicesPage_NoMatch"
+                        AutomationProperties.LiveSetting="Polite"
+                        Style="{ThemeResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Visibility="{x:Bind ViewModel.HasNoMatch, Mode=OneWay}" />
                     <Expander
                         Header="{x:Bind ViewModel.SavedHeader, Mode=OneWay}"
+                        IsExpanded="{x:Bind ViewModel.IsSavedExpanded, Mode=TwoWay}"
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Stretch"
                         Visibility="{x:Bind ViewModel.HasSaved, Mode=OneWay}">

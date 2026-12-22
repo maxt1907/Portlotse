@@ -72,6 +72,7 @@ public static class AppHost
             services.AddSingleton<IWslStatusService, DemoWslStatusService>();
             services.AddSingleton<IDeviceChangeSource, NullDeviceChangeSource>();
             services.AddSingleton<IDeviceClassProvider, NullDeviceClassProvider>();
+            services.AddSingleton<IReportedNameProvider, DemoReportedNameProvider>();
             services.AddSingleton<IAutostartService, DemoAutostartService>();
             services.AddSingleton<IReleaseSource>(new DemoReleaseSource(options.DemoUpdate));
             services.AddSingleton<IInstallationSource, DemoInstallationSource>();
@@ -88,6 +89,7 @@ public static class AppHost
             services.AddSingleton<IPrerequisiteChecker, PrerequisiteChecker>();
             services.AddSingleton<IDeviceChangeSource, DeviceChangeWatcher>();
             services.AddSingleton<IDeviceClassProvider, DeviceClassProvider>();
+            services.AddSingleton<IReportedNameProvider, ReportedNameProvider>();
             services.AddSingleton<IAutostartService>(_ => new RegistryAutostartService());
             services.AddSingleton<IHeldProcessStarter, HeldProcessStarter>();
             services.AddSingleton<IWslStarter, WslStarter>();
@@ -97,6 +99,8 @@ public static class AppHost
                 AppPaths.LastSeenFile, sp.GetRequiredService<TimeProvider>(), sp.GetRequiredService<ILogger<LastSeenStore>>()));
         }
 
+        services.AddSingleton(sp => new UsbVendors(() => File.OpenText(AppPaths.UsbIdsFile), sp.GetRequiredService<ILogger<UsbVendors>>()));
+        services.AddSingleton<DeviceDetailsResolver>();
         services.AddSingleton<DeviceStateService>();
         services.AddSingleton<DeviceActionService>();
         services.AddSingleton<DeviceMonitor>();

@@ -62,7 +62,7 @@ public sealed partial class AutoAttachRuleViewModel : ObservableObject
     [ObservableProperty]
     public partial string DeleteName { get; private set; } = string.Empty;
 
-    public void Update(AutoAttachRule rule, string name, AutoAttachState state, bool isPaused)
+    public void Update(AutoAttachRule rule, string name, string? vendor, AutoAttachState state, bool isPaused)
     {
         ArgumentNullException.ThrowIfNull(rule);
         ArgumentNullException.ThrowIfNull(state);
@@ -72,7 +72,8 @@ public sealed partial class AutoAttachRuleViewModel : ObservableObject
         _isUpdating = false;
 
         Name = name;
-        Details = _localizer.DescribeIdentity(rule);
+        var identity = _localizer.DescribeIdentity(rule);
+        Details = vendor is null ? identity : $"{vendor} · {identity}";
         StatusText = _localizer.Describe(state, isPaused);
         HasProblem = state.Status is AutoAttachStatus.Paused or AutoAttachStatus.NeedsConfirmation or AutoAttachStatus.IncompatibleHub;
         ShowRetry = state.Status == AutoAttachStatus.Paused;

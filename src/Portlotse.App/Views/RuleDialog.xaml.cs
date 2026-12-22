@@ -25,6 +25,6 @@ public sealed partial class RuleDialog : ContentDialog
         IdText.Text = localizer.DescribeIdentity(rule);
     }
 
-    /// <summary>The entered name; empty for the name from Windows.</summary>
+    /// <summary>The entered name; empty for the original name.</summary>
     public string DisplayName => NameBox.Text;
 }

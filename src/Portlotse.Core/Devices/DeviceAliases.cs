@@ -8,8 +8,8 @@ namespace Portlotse.Core.Devices;
 public sealed record DeviceAlias(string InstanceId, string Name);
 
 /// <summary>
-/// The names to show for devices: the user's own one if there is one, otherwise the one from Windows. Like a rule, the
-/// name follows a device with a serial number to every port; without one, it belongs to the port.
+/// The names to show for devices: the user's own one if there is one, otherwise <see cref="UsbDevice.DisplayName"/>.
+/// Like a rule, the name follows a device with a serial number to every port; without one, it belongs to the port.
 /// </summary>
 public sealed class DeviceAliases
 {

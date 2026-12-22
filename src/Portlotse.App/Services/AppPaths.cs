@@ -24,4 +24,7 @@ public static class AppPaths
 
     /// <summary>Icon of the window, the taskbar and the tray.</summary>
     public static string IconFile { get; } = Path.Combine(AppContext.BaseDirectory, "Assets", "app-icon.ico");
+
+    /// <summary>Names of the USB vendors.</summary>
+    public static string UsbIdsFile { get; } = Path.Combine(AppContext.BaseDirectory, "Assets", "usb.ids");
 }

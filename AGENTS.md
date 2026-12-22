@@ -38,7 +38,7 @@ Development happens in Claude Code cloud sessions running **Ubuntu 24.04**. Ther
 src/
   Portlotse.Core/         Pure logic, net10.0, no Windows APIs (testable on Linux)
     Usbipd/               UsbipdClient, JSON models, error parsing
-    Devices/              DeviceStateService (diff logic), IDeviceChangeSource
+    Devices/              DeviceStateService (diff logic), IDeviceChangeSource, names, vendors, search
     AutoAttach/           Rules, AutoAttachService
     Prerequisites/        IPrerequisiteChecker
     Wsl/                  WSL status (via IProcessRunner)
@@ -101,6 +101,14 @@ Licensing: usbipd-win is GPL-3.0. We **do not bundle** it; we only invoke it as 
 - Additional fallback polling (default 5 s, configurable; paused while minimized or in the tray unless auto-attach is active).
 - `DeviceStateService` holds the current list and reports differences (added/removed/state changed). The UI updates an `ObservableCollection` **by diff**, not by rebuilding (selection and scroll position are kept).
 - UI updates only via `DispatcherQueue.TryEnqueue`.
+
+## Device names
+
+- Priority everywhere (list, tray, notifications, rules): alias (`DeviceAliases`) > name reported by the device > `usbipd` description > instance ID. Always use `DeviceAliases.NameOf`; `UsbDevice.DisplayName` is the same without the alias.
+- `DeviceDetailsResolver` adds `ReportedName` and `Vendor` to every snapshot before `DeviceStateService` applies it. The reported name (`DEVPKEY_Device_BusReportedDeviceDesc`) is looked up once, and again when the device is plugged in or detached. A lookup that takes longer than 1 s does not delay the list.
+- Second line of a device: vendor · VID:PID · bus ID; the vendor is omitted if unknown.
+- Vendors come from `assets/usb.ids` (linux-usb.org, 3-clause BSD), shipped unmodified. `update-usb-ids.ps1` replaces it when a release is built; if that fails, the committed file is used. Run the script by hand to update the committed one.
+- The search (`DeviceSearch`, Ctrl+F) filters the connected and the saved devices, never the "Attached to WSL" section. "Remove all" is hidden while searching, because it removes all shares.
 
 ## Auto-attach
 
@@ -172,14 +180,14 @@ Contents: language, theme, polling interval, minimize to tray, start minimized, 
 - Keep `README.md` up to date: features, screenshots from `docs/screenshots/`, requirements (Windows 10 1809+/11, usbipd-win ≥ 5, WSL 2), installation, usage, build.
 - The **AI disclaimer** and the **trademark/independence notice** in the README stay and must not be weakened.
 - Trademarks: **no** Microsoft trademarks or logos in the app name, icon, repo name or screenshots (no "Windows" or "WSL" in the name, no Windows logo). Use them descriptively only ("for WSL 2", "works with usbipd-win").
-- The About page shows version, license (MIT), the AI disclaimer, the trademark notices, the attribution of Fluent UI System Icons, and links to usbipd-win and the repo.
+- The About page shows version, license (MIT), the AI disclaimer, the trademark notices, the attribution of Fluent UI System Icons and the USB ID Repository, and links to usbipd-win and the repo.
 - `CHANGELOG.md` is written by release-please; do not edit it by hand. The squash commit of a pull request becomes the entry, so its title has to tell users what changed.
 - Tick off completed items in `ROADMAP.md`.
 
 ## Releases
 
 - SemVer. **release-please** (`release.yml`, `release-please-config.json`) keeps a pull request `chore(main): release X.Y.Z` up to date: version from the Conventional Commits (before 1.0.0, `feat:` and breaking changes bump the minor version), entry in `CHANGELOG.md`, `.release-please-manifest.json`. **Only the maintainer merges it.** Nobody creates tags by hand.
-- Merging creates the tag `vX.Y.Z` and a draft release. The same workflow then tests, publishes self-contained win-x64, packages, tests the installer, uploads the files and publishes the release. If that fails, the release stays a draft: re-run the failed job.
+- Merging creates the tag `vX.Y.Z` and a draft release. The same workflow then updates `usb.ids`, tests, publishes self-contained win-x64, packages, tests the installer, uploads the files and publishes the release. If that fails, the release stays a draft: re-run the failed job.
 - Requires the repository setting *Actions → General → Allow GitHub Actions to create and approve pull requests*.
 - Whatever `GITHUB_TOKEN` does starts no other workflow, except that CI on a pull request created with it waits for "Approve workflows to run". That is acceptable without a personal access token: the release pull request only changes the changelog and the manifest, and the release job runs all tests itself.
 - Files (`.github/scripts/package.ps1`, identical for releases and nightly builds): portable ZIP and Inno Setup installer (`installer/Portlotse.iss`), each with a `.sha256`. No `.pdb` files. Inno Setup is preinstalled on `windows-latest`.

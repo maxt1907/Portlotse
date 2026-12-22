@@ -30,7 +30,7 @@ public sealed record AutoAttachRule
     /// <summary>The device the rule was created for. Also the key of its alias.</summary>
     public string? InstanceId { get; set; }
 
-    /// <summary>Name reported by Windows when the rule was created, shown while the device is not connected.</summary>
+    /// <summary>Name of the device when the rule was created, shown while the device is not connected.</summary>
     public string? DeviceName { get; set; }
 
     public bool Enabled { get; set; } = true;
@@ -61,7 +61,7 @@ public sealed record AutoAttachRule
             VidPid = device.VidPid?.ToString() ?? throw new ArgumentException("The device has no VID:PID.", nameof(device)),
             Serial = device.SerialNumber,
             InstanceId = device.InstanceId,
-            DeviceName = device.Description.Length > 0 ? device.Description : null,
+            DeviceName = device.ReportedName ?? (device.Description.Length > 0 ? device.Description : null),
         };
     }
 

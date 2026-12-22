@@ -29,6 +29,8 @@
             <TextBlock x:Uid="AboutPage_ThirdPartyHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" />
             <TextBlock x:Uid="AboutPage_IconCredit" Style="{ThemeResource BodyTextBlockStyle}" />
             <HyperlinkButton x:Uid="AboutPage_FluentIconsLink" NavigateUri="{x:Bind ViewModel.FluentIconsUri}" />
+            <TextBlock x:Uid="AboutPage_UsbIdsCredit" Style="{ThemeResource BodyTextBlockStyle}" />
+            <HyperlinkButton x:Uid="AboutPage_UsbIdsLink" NavigateUri="{x:Bind ViewModel.UsbIdsUri}" />
         </StackPanel>
     </ScrollViewer>
 </Page>

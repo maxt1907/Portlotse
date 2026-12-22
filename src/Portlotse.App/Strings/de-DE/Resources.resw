@@ -641,7 +641,7 @@ Rückgängig machst du das mit „Freigabe aufheben (unbind)“ im Gerätemenü;
     <comment>Accessible name of the text box</comment>
   </data>
   <data name="Rename_Hint" xml:space="preserve">
-    <value>Leer lassen, um den Namen aus Windows zu verwenden.</value>
+    <value>Leer lassen, um den ursprünglichen Namen zu verwenden.</value>
     <comment>Rename dialog</comment>
   </data>
   <data name="RuleDialog_CreateTitle" xml:space="preserve">
@@ -958,5 +958,20 @@ Rückgängig machst du das mit „Freigabe aufheben (unbind)“ im Gerätemenü;
   </data>
   <data name="UpdateError_InstallerFailed" xml:space="preserve">
     <value>Das Installationsprogramm hat das Update nicht abgeschlossen: {0}</value>
+  </data>
+  <data name="DevicesPage_Search.PlaceholderText" xml:space="preserve">
+    <value>Name, Hersteller oder VID:PID suchen</value>
+  </data>
+  <data name="DevicesPage_Search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Geräte suchen</value>
+  </data>
+  <data name="DevicesPage_NoMatch.Text" xml:space="preserve">
+    <value>Kein angeschlossenes Gerät entspricht der Suche.</value>
+  </data>
+  <data name="AboutPage_UsbIdsCredit.Text" xml:space="preserve">
+    <value>Herstellernamen: The USB ID Repository (usb.ids), © Stephen J. Gowdy und Mitwirkende, 3-Klausel-BSD-Lizenz. Siehe THIRD-PARTY-NOTICES.md im App-Ordner.</value>
+  </data>
+  <data name="AboutPage_UsbIdsLink.Content" xml:space="preserve">
+    <value>The USB ID Repository</value>
   </data>
 </root>

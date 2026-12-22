@@ -6,6 +6,7 @@ CM_Locate_DevNode
 CM_Register_Notification
 CM_Unregister_Notification
 CONFIGRET
+DEVPKEY_Device_BusReportedDeviceDesc
 DEVPKEY_Device_Class
 DEVPKEY_Device_CompatibleIds
 DestroyIcon

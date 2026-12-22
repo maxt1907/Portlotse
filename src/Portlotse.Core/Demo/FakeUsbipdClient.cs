@@ -74,7 +74,7 @@ public sealed class FakeUsbipdClient : IUsbipdClient
         new()
         {
             BusId = null,
-            Description = "CP2102 USB to UART Bridge Controller",
+            Description = "Silicon Labs CP210x USB to UART Bridge (COM5)",
             InstanceId = NeverSeenInstanceId,
             PersistedGuid = DemoGuid(6),
         },

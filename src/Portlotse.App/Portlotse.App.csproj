@@ -35,8 +35,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Loaded from disk at runtime (window, taskbar and title bar icon). -->
-    <Content Include="..\..\assets\app-icon.ico;..\..\assets\app-icon-48.png">
+    <!-- Loaded from disk at runtime: icon of the window, the taskbar and the title bar; USB vendor names. -->
+    <Content Include="..\..\assets\app-icon.ico;..\..\assets\app-icon-48.png;..\..\assets\usb.ids">
       <Link>Assets\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -44,7 +44,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The license of the icon requires shipping its notice. -->
+    <!-- The licenses of the icon and of usb.ids require shipping their notices. -->
     <Content Include="..\..\THIRD-PARTY-NOTICES.md">
       <Link>THIRD-PARTY-NOTICES.md</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

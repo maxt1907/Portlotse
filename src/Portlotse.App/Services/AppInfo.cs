@@ -26,6 +26,9 @@ public sealed class AppInfo
 
     public static Uri FluentIconsUri { get; } = new("https://github.com/microsoft/fluentui-system-icons");
 
+    /// <summary>The HTTPS address of linux-usb.org.</summary>
+    public static Uri UsbIdsUri { get; } = new("https://linux-usb.sourceforge.net/usb-ids.html");
+
     public static Uri UsbipdUri { get; } = new("https://github.com/dorssel/usbipd-win");
 
     public static Uri UsbipdReleasesUri { get; } = new("https://github.com/dorssel/usbipd-win/releases");

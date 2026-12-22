@@ -35,6 +35,10 @@ public sealed partial class DevicesPage : Page
         }
     }
 
+    /// <summary>Ctrl+F.</summary>
+    private void OnSearchInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) =>
+        args.Handled = SearchBox.Focus(FocusState.Keyboard);
+
     /// <summary>Right click, long press, Shift+F10 and the menu key.</summary>
     private void OnDeviceContextRequested(UIElement sender, ContextRequestedEventArgs args)
     {
