@@ -96,6 +96,7 @@ Each phase = one branch + one PR with green CI. Details in `AGENTS.md`.
 - [ ] Tray menu: attached devices with "Detach", then up to 5 recently connected, plugged-in devices with "Attach" (confirmation for input devices kept), then "Open", "Pause auto-attach", "Exit"
 - [ ] Installer: license page (MIT) plus notice: 100 % AI-generated, as is without warranty, not affiliated with Microsoft or usbipd-win, requires usbipd-win
 - [ ] Release files `Portlotse-<version>-setup-win-x64.exe` and `Portlotse-<version>-portable-win-x64.zip` (each with `.sha256`), also for nightly; README and update checker adapted
+  - To decide: versions up to this one look for `Portlotse-<version>-win-x64-setup.exe` and find no installer after the rename. Either attach it under the old name, too, for a while, or accept that they open the release page.
 
 ## Phase 11 – winget distribution (planned)
 - [ ] winget manifests (`PackageIdentifier` maxt1907.Portlotse, `InstallerType` inno, `Scope` user, usbipd-win as a dependency if supported)
