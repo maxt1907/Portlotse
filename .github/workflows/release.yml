@@ -1,0 +1,73 @@
+name: Release
+
+# release-please keeps a pull request "chore(main): release X.Y.Z" up to date with the version and the changelog from the
+# commits on main. Merging it creates the tag and a draft release; the second job adds the files and publishes it.
+#
+# Everything done with GITHUB_TOKEN starts no other workflow. Therefore the files are built here instead of in a workflow
+# for tags, and CI on the release pull request waits for "Approve workflows to run". Merging without it is fine: the
+# pull request only changes CHANGELOG.md and .release-please-manifest.json, and the release is tested again below.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release pull request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+
+  publish:
+    name: Build and publish
+    needs: release-please
+    if: needs.release-please.outputs.created == 'true'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.release-please.outputs.tag }}
+      VERSION: ${{ needs.release-please.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.tag }}
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: dotnet test Portlotse.sln -c Release
+      - name: Publish
+        run: dotnet publish src/Portlotse.App -c Release -r win-x64 -p:Platform=x64 --self-contained "-p:Version=$env:VERSION" -o out
+      - name: Package
+        shell: pwsh
+        run: .github/scripts/package.ps1 -AppFolder out -OutputFolder dist -Version $env:VERSION -Name "Portlotse-$env:VERSION-win-x64"
+      - name: Test the installer
+        shell: pwsh
+        run: .github/scripts/test-installer.ps1 -Setup "dist/Portlotse-$env:VERSION-win-x64-setup.exe"
+      - name: Upload and publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $notice = '> 100 % AI-generated. Use at your own risk. Not a Microsoft product.'
+          $notes = (gh release view $env:TAG --json body --jq .body) -join "`n"
+          if (-not $notes.Contains($notice)) { $notes += "`n`n$notice" }
+          $notes | Out-File notes.md -Encoding utf8
+          gh release upload $env:TAG (Get-ChildItem dist).FullName --clobber
+          gh release edit $env:TAG --title "Portlotse $env:VERSION" --notes-file notes.md --draft=false

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Portlotse.App.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="36,24" Spacing="12" MaxWidth="800" HorizontalAlignment="Left">
+            <TextBlock x:Uid="AboutPage_Header" Style="{ThemeResource TitleTextBlockStyle}" />
+
+            <TextBlock x:Uid="AboutPage_AppName" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{x:Bind ViewModel.VersionText}" Style="{ThemeResource BodyTextBlockStyle}" IsTextSelectionEnabled="True" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <HyperlinkButton x:Uid="AboutPage_RepoLink" NavigateUri="{x:Bind ViewModel.RepositoryUri}" />
+                <HyperlinkButton x:Uid="AboutPage_LicenseLink" NavigateUri="{x:Bind ViewModel.LicenseUri}" />
+            </StackPanel>
+
+            <InfoBar
+                x:Uid="AboutPage_AiNotice"
+                IsClosable="False"
+                IsOpen="True"
+                Severity="Warning" />
+
+            <TextBlock x:Uid="AboutPage_IndependentHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+            <TextBlock x:Uid="AboutPage_NotMicrosoft" Style="{ThemeResource BodyTextBlockStyle}" />
+            <TextBlock x:Uid="AboutPage_Trademarks" Style="{ThemeResource BodyTextBlockStyle}" />
+            <TextBlock x:Uid="AboutPage_UsbipdLicense" Style="{ThemeResource BodyTextBlockStyle}" />
+            <HyperlinkButton x:Uid="AboutPage_UsbipdLink" NavigateUri="{x:Bind ViewModel.UsbipdUri}" />
+
+            <TextBlock x:Uid="AboutPage_ThirdPartyHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+            <TextBlock x:Uid="AboutPage_IconCredit" Style="{ThemeResource BodyTextBlockStyle}" />
+            <HyperlinkButton x:Uid="AboutPage_FluentIconsLink" NavigateUri="{x:Bind ViewModel.FluentIconsUri}" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>Portlotse</value>
+    <comment>Window title</comment>
+  </data>
+  <data name="AppTitleBar.Title" xml:space="preserve">
+    <value>Portlotse</value>
+    <comment>Title bar text</comment>
+  </data>
+  <data name="TitleBar_DemoSubtitle" xml:space="preserve">
+    <value>Demo mode</value>
+    <comment>Title bar subtitle in --demo mode</comment>
+  </data>
+  <data name="NavDevices.Content" xml:space="preserve">
+    <value>Devices</value>
+    <comment>Navigation item</comment>
+  </data>
+  <data name="NavAutoAttach.Content" xml:space="preserve">
+    <value>Auto-attach</value>
+    <comment>Navigation item</comment>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Navigation item</comment>
+  </data>
+  <data name="NavAbout.Content" xml:space="preserve">
+    <value>About</value>
+    <comment>Navigation item</comment>
+  </data>
+  <data name="DevicesPage_Header.Text" xml:space="preserve">
+    <value>Devices</value>
+    <comment>Page header</comment>
+  </data>
+  <data name="DevicesPage_Refresh.Content" xml:space="preserve">
+    <value>Refresh</value>
+    <comment>Button: re-read the device list</comment>
+  </data>
+  <data name="DevicesPage_Refresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Refresh device list</value>
+    <comment>Screen reader name</comment>
+  </data>
+  <data name="DevicesPage_Empty.Text" xml:space="preserve">
+    <value>No USB devices connected.</value>
+    <comment>Empty device list</comment>
+  </data>
+  <data name="Device_BusId" xml:space="preserve">
+    <value>Bus ID {0}</value>
+    <comment>{0} = usbipd bus ID such as 1-3</comment>
+  </data>
+  <data name="DeviceState_NotShared" xml:space="preserve">
+    <value>Not shared</value>
+    <comment>Device state</comment>
+  </data>
+  <data name="DeviceState_Shared" xml:space="preserve">
+    <value>Shared</value>
+    <comment>Device state: bound, not attached</comment>
+  </data>
+  <data name="DeviceState_Attached" xml:space="preserve">
+    <value>Attached to WSL</value>
+    <comment>Device state</comment>
+  </data>
+  <data name="DeviceState_Disconnected" xml:space="preserve">
+    <value>Not connected</value>
+    <comment>Device state: shared but unplugged</comment>
+  </data>
+  <data name="DeviceState_IncompatibleHub" xml:space="preserve">
+    <value>Incompatible hub</value>
+    <comment>Device state: behind a hub usbipd cannot handle</comment>
+  </data>
+  <data name="AutoAttachPage_Header.Text" xml:space="preserve">
+    <value>Auto-attach</value>
+    <comment>Page header</comment>
+  </data>
+  <data name="SettingsPage_Header.Text" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Page header</comment>
+  </data>
+  <data name="SettingsPage_Theme.Header" xml:space="preserve">
+    <value>App theme</value>
+    <comment>Theme selection header</comment>
+  </data>
+  <data name="SettingsPage_ThemeSystem.Content" xml:space="preserve">
+    <value>Use system setting</value>
+    <comment>Theme option</comment>
+  </data>
+  <data name="SettingsPage_ThemeLight.Content" xml:space="preserve">
+    <value>Light</value>
+    <comment>Theme option</comment>
+  </data>
+  <data name="SettingsPage_ThemeDark.Content" xml:space="preserve">
+    <value>Dark</value>
+    <comment>Theme option</comment>
+  </data>
+  <data name="AboutPage_Header.Text" xml:space="preserve">
+    <value>About</value>
+    <comment>Page header</comment>
+  </data>
+  <data name="AboutPage_AppName.Text" xml:space="preserve">
+    <value>Portlotse</value>
+    <comment>Product name</comment>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0}</value>
+    <comment>{0} = app version</comment>
+  </data>
+  <data name="AboutPage_NotMicrosoft.Text" xml:space="preserve">
+    <value>Portlotse is not a Microsoft product. It is not affiliated with, endorsed by, or sponsored by Microsoft Corporation or the usbipd-win project.</value>
+    <comment>Trademark notice</comment>
+  </data>
+  <data name="AboutPage_RepoLink.Content" xml:space="preserve">
+    <value>Portlotse on GitHub</value>
+    <comment>Link</comment>
+  </data>
+  <data name="AboutPage_UsbipdLink.Content" xml:space="preserve">
+    <value>usbipd-win on GitHub</value>
+    <comment>Link</comment>
+  </data>
+  <data name="SetupPage_Header.Text" xml:space="preserve">
+    <value>Setup</value>
+    <comment>Page header of the setup page</comment>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Checking prerequisites…</value>
+    <comment>Shown while the startup check runs</comment>
+  </data>
+  <data name="Setup_CheckFailed_Title" xml:space="preserve">
+    <value>The check failed</value>
+    <comment>Unexpected failure of the startup check</comment>
+  </data>
+  <data name="Setup_CheckFailed_Description" xml:space="preserve">
+    <value>The prerequisites could not be checked: {0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="Setup_UsbipdMissing_Title" xml:space="preserve">
+    <value>usbipd-win is not installed</value>
+  </data>
+  <data name="Setup_UsbipdMissing_Description" xml:space="preserve">
+    <value>Portlotse needs usbipd-win {0} or later to share USB devices with WSL 2. usbipd-win is a separate program and is not included with Portlotse.</value>
+    <comment>{0} = minimum version, e.g. 5.0</comment>
+  </data>
+  <data name="Setup_UsbipdOutdated_Title" xml:space="preserve">
+    <value>usbipd-win is out of date</value>
+  </data>
+  <data name="Setup_UsbipdOutdated_Description" xml:space="preserve">
+    <value>Installed version: {0}. Portlotse needs usbipd-win {1} or later.</value>
+    <comment>{0} = installed version, {1} = minimum version</comment>
+  </data>
+  <data name="Setup_VersionUnknown" xml:space="preserve">
+    <value>unknown</value>
+    <comment>Installed usbipd version could not be read</comment>
+  </data>
+  <data name="Setup_ServiceStopped_Title" xml:space="preserve">
+    <value>The usbipd service is not running</value>
+  </data>
+  <data name="Setup_ServiceStopped_Description" xml:space="preserve">
+    <value>The Windows service “USBIP Device Host” must be running. Starting it requires administrator rights.</value>
+  </data>
+  <data name="Setup_WslMissing_Title" xml:space="preserve">
+    <value>WSL is not installed</value>
+  </data>
+  <data name="Setup_WslMissing_Description" xml:space="preserve">
+    <value>Portlotse attaches USB devices to WSL 2. Install WSL by following the Microsoft documentation, then check again. Portlotse never installs WSL automatically.</value>
+  </data>
+  <data name="Setup_InstallButton" xml:space="preserve">
+    <value>Install with winget</value>
+    <comment>Button</comment>
+  </data>
+  <data name="Setup_UpdateButton" xml:space="preserve">
+    <value>Update with winget</value>
+    <comment>Button</comment>
+  </data>
+  <data name="SetupPage_NoWinget.Text" xml:space="preserve">
+    <value>winget is not available on this computer. Download usbipd-win from GitHub instead.</value>
+  </data>
+  <data name="SetupPage_StartService.Content" xml:space="preserve">
+    <value>Start service</value>
+    <comment>Button</comment>
+  </data>
+  <data name="SetupPage_StartService.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Start the usbipd service</value>
+    <comment>Screen reader name</comment>
+  </data>
+  <data name="SetupPage_CheckAgain.Content" xml:space="preserve">
+    <value>Check again</value>
+    <comment>Button</comment>
+  </data>
+  <data name="SetupPage_CheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Check prerequisites again</value>
+    <comment>Screen reader name</comment>
+  </data>
+  <data name="SetupPage_ReleasesLink.Content" xml:space="preserve">
+    <value>usbipd-win releases on GitHub</value>
+    <comment>Link</comment>
+  </data>
+  <data name="SetupPage_WslDocsLink.Content" xml:space="preserve">
+    <value>How to install WSL (Microsoft documentation)</value>
+    <comment>Link</comment>
+  </data>
+  <data name="SetupPage_ErrorBar.Title" xml:space="preserve">
+    <value>Action failed</value>
+    <comment>InfoBar title</comment>
+  </data>
+  <data name="Setup_WingetFailed" xml:space="preserve">
+    <value>winget finished with exit code {0}.</value>
+    <comment>{0} = exit code (hex)</comment>
+  </data>
+  <data name="Setup_WingetTimedOut" xml:space="preserve">
+    <value>winget did not finish in time.</value>
+  </data>
+  <data name="Setup_WingetStartFailed" xml:space="preserve">
+    <value>winget could not be started.</value>
+  </data>
+  <data name="Setup_ServiceDeclined" xml:space="preserve">
+    <value>The administrator prompt was declined.</value>
+  </data>
+  <data name="Setup_ServiceFailed" xml:space="preserve">
+    <value>The service could not be started (exit code {0}).</value>
+    <comment>{0} = sc.exe exit code</comment>
+  </data>
+  <data name="Setup_ServiceTimedOut" xml:space="preserve">
+    <value>The service did not start in time.</value>
+  </data>
+  <data name="Setup_ServiceNotInstalled" xml:space="preserve">
+    <value>The usbipd service is not installed. Reinstall usbipd-win.</value>
+  </data>
+  <data name="Setup_UnexpectedError" xml:space="preserve">
+    <value>Unexpected error: {0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="UsbipdError_Unknown" xml:space="preserve">
+    <value>usbipd reported an error: {0}</value>
+    <comment>{0} = raw usbipd message</comment>
+  </data>
+  <data name="UsbipdError_ExecutableNotFound" xml:space="preserve">
+    <value>usbipd could not be started. Check that usbipd-win is installed.</value>
+  </data>
+  <data name="UsbipdError_Timeout" xml:space="preserve">
+    <value>usbipd did not respond in time.</value>
+  </data>
+  <data name="UsbipdError_Canceled" xml:space="preserve">
+    <value>The operation was canceled.</value>
+  </data>
+  <data name="UsbipdError_InvalidArguments" xml:space="preserve">
+    <value>usbipd rejected the command. Your usbipd-win version may be incompatible.</value>
+  </data>
+  <data name="UsbipdError_InvalidOutput" xml:space="preserve">
+    <value>The output of usbipd could not be read.</value>
+  </data>
+  <data name="UsbipdError_AccessDenied" xml:space="preserve">
+    <value>Administrator rights are required.</value>
+  </data>
+  <data name="UsbipdError_ElevationDeclined" xml:space="preserve">
+    <value>The administrator prompt was declined.</value>
+  </data>
+  <data name="UsbipdError_DeviceNotFound" xml:space="preserve">
+    <value>The device was not found. It may have been unplugged.</value>
+  </data>
+  <data name="UsbipdError_MultipleDevicesFound" xml:space="preserve">
+    <value>Several devices match; select one by bus ID.</value>
+  </data>
+  <data name="UsbipdError_DeviceNotShared" xml:space="preserve">
+    <value>The device is not shared yet.</value>
+  </data>
+  <data name="UsbipdError_DeviceAlreadyAttached" xml:space="preserve">
+    <value>The device is already attached.</value>
+  </data>
+  <data name="UsbipdError_StubDevice" xml:space="preserve">
+    <value>This is a usbipd helper device and cannot be used.</value>
+  </data>
+  <data name="UsbipdError_ServiceNotRunning" xml:space="preserve">
+    <value>The usbipd service is not running.</value>
+  </data>
+  <data name="UsbipdError_DriverProblem" xml:space="preserve">
+    <value>The usbipd driver is missing or not working. Repairing or reinstalling usbipd-win may help.</value>
+  </data>
+  <data name="UsbipdError_WslSupportNotInstalled" xml:space="preserve">
+    <value>usbipd-win was installed without WSL support. Reinstall it with the WSL feature.</value>
+  </data>
+  <data name="UsbipdError_WslNotAvailable" xml:space="preserve">
+    <value>WSL 2 is not available on this computer.</value>
+  </data>
+  <data name="UsbipdError_NoWslDistribution" xml:space="preserve">
+    <value>No WSL distribution is installed.</value>
+  </data>
+  <data name="UsbipdError_NoWsl2Distribution" xml:space="preserve">
+    <value>No WSL 2 distribution is installed (only WSL 1).</value>
+  </data>
+  <data name="UsbipdError_WslNotRunning" xml:space="preserve">
+    <value>No WSL 2 distribution is running. Start one and try again.</value>
+  </data>
+  <data name="UsbipdError_WslKernelNotCapable" xml:space="preserve">
+    <value>The WSL kernel does not support USB/IP. Update it with “wsl --update”.</value>
+  </data>
+  <data name="UsbipdError_WslSetupFailed" xml:space="preserve">
+    <value>usbipd could not prepare WSL for the device.</value>
+  </data>
+  <data name="UsbipdError_FirewallBlocked" xml:space="preserve">
+    <value>A firewall may be blocking the connection (TCP port 3240).</value>
+  </data>
+  <data name="UsbipdError_DeviceBusy" xml:space="preserve">
+    <value>The device is in use by Windows. Sharing it with “force” may help.</value>
+  </data>
+  <data name="UsbipdError_AttachFailed" xml:space="preserve">
+    <value>The device could not be attached.</value>
+  </data>
+  <data name="UsbipdError_DetachFailed" xml:space="preserve">
+    <value>The device could not be detached.</value>
+  </data>
+  <data name="Devices_ReadFailedTitle" xml:space="preserve">
+    <value>Could not read the devices</value>
+    <comment>InfoBar title</comment>
+  </data>
+  <data name="Devices_ActionFailedTitle" xml:space="preserve">
+    <value>Action failed: {0}</value>
+    <comment>{0} = device name</comment>
+  </data>
+  <data name="Devices_CopyFailedTitle" xml:space="preserve">
+    <value>Could not copy</value>
+    <comment>InfoBar title</comment>
+  </data>
+  <data name="DevicesPage_AttachedHeader.Text" xml:space="preserve">
+    <value>Attached to WSL</value>
+    <comment>Section header</comment>
+  </data>
+  <data name="DevicesPage_NothingAttached.Text" xml:space="preserve">
+    <value>No device is attached.</value>
+    <comment>Empty attached section</comment>
+  </data>
+  <data name="DevicesPage_ConnectedHeader.Text" xml:space="preserve">
+    <value>Connected devices</value>
+    <comment>Section header</comment>
+  </data>
+  <data name="DeviceRow_Attach.Content" xml:space="preserve">
+    <value>Attach to WSL</value>
+    <comment>Button</comment>
+  </data>
+  <data name="DeviceRow_Detach.Content" xml:space="preserve">
+    <value>Detach</value>
+    <comment>Button</comment>
+  </data>
+  <data name="DeviceRow_Cancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Button: cancel the running action</comment>
+  </data>
+  <data name="Device_AttachName" xml:space="preserve">
+    <value>Attach {0} to WSL</value>
+    <comment>Screen reader name, {0} = device name</comment>
+  </data>
+  <data name="Device_DetachName" xml:space="preserve">
+    <value>Detach {0}</value>
+    <comment>Screen reader name, {0} = device name</comment>
+  </data>
+  <data name="Device_CancelName" xml:space="preserve">
+    <value>Cancel the action on {0}</value>
+    <comment>Screen reader name, {0} = device name</comment>
+  </data>
+  <data name="Device_MoreName" xml:space="preserve">
+    <value>More actions for {0}</value>
+    <comment>Screen reader name, {0} = device name</comment>
+  </data>
+  <data name="DeviceMenu_Bind" xml:space="preserve">
+    <value>Share (bind)</value>
+    <comment>Menu item</comment>
+  </data>
+  <data name="DeviceMenu_Unbind" xml:space="preserve">
+    <value>Stop sharing (unbind)</value>
+    <comment>Menu item</comment>
+  </data>
+  <data name="DeviceMenu_DetachAndUnbind" xml:space="preserve">
+    <value>Detach and stop sharing</value>
+    <comment>Menu item</comment>
+  </data>
+  <data name="DeviceMenu_CreateRule" xml:space="preserve">
+    <value>Auto-attach this device…</value>
+    <comment>Menu item, disabled for now</comment>
+  </data>
+  <data name="DeviceMenu_CopyInstanceId" xml:space="preserve">
+    <value>Copy instance ID</value>
+    <comment>Menu item</comment>
+  </data>
+  <data name="DeviceMenu_ForceShare" xml:space="preserve">
+    <value>Force share…</value>
+    <comment>Menu item</comment>
+  </data>
+  <data name="Confirm_ForceShareTitle" xml:space="preserve">
+    <value>Force share {0}?</value>
+    <comment>{0} = device name</comment>
+  </data>
+  <data name="Confirm_ForceShareMessage" xml:space="preserve">
+    <value>“bind --force” replaces the Windows driver of this device with the usbipd-win driver. Windows cannot use the device, not even while it is detached.
+
+To undo it, choose “Stop sharing (unbind)” in the device menu; this restores the default Windows driver. Windows may need a restart after either step.</value>
+    <comment>Dialog text</comment>
+  </data>
+  <data name="Confirm_ForceShare" xml:space="preserve">
+    <value>Force share</value>
+    <comment>Dialog button</comment>
+  </data>
+  <data name="Confirm_InputDeviceTitle" xml:space="preserve">
+    <value>Attach {0}?</value>
+    <comment>{0} = device name</comment>
+  </data>
+  <data name="Confirm_InputDeviceMessage" xml:space="preserve">
+    <value>This looks like an input device or a hub. Windows will lose this device until it is detached.</value>
+    <comment>Dialog text</comment>
+  </data>
+  <data name="Confirm_Attach" xml:space="preserve">
+    <value>Attach</value>
+    <comment>Dialog button</comment>
+  </data>
+  <data name="Confirm_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Dialog button</comment>
+  </data>
+  <data name="Device_LastSeen" xml:space="preserve">
+    <value>Last connected: {0}</value>
+  </data>
+  <data name="Device_NeverSeen" xml:space="preserve">
+    <value>Not yet seen connected by Portlotse</value>
+  </data>
+  <data name="Device_RemoveName" xml:space="preserve">
+    <value>Remove the share of {0}</value>
+  </data>
+  <data name="DeviceRow_Remove.Content" xml:space="preserve">
+    <value>Remove share</value>
+  </data>
+  <data name="Devices_SavedHeader" xml:space="preserve">
+    <value>Saved, not connected ({0})</value>
+  </data>
+  <data name="Devices_ShowAllSaved" xml:space="preserve">
+    <value>Show all ({0})</value>
+  </data>
+  <data name="Devices_RemoveFailedTitle" xml:space="preserve">
+    <value>Could not remove the shares</value>
+  </data>
+  <data name="DevicesPage_RemoveAll.Content" xml:space="preserve">
+    <value>Remove all</value>
+  </data>
+  <data name="DevicesPage_RemoveAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove the shares of all saved devices</value>
+  </data>
+  <data name="DevicesPage_CancelRemoveAll.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DevicesPage_CancelRemoveAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cancel removing the shares</value>
+  </data>
+  <data name="Confirm_RemoveAllTitle" xml:space="preserve">
+    <value>Remove all saved shares ({0})?</value>
+  </data>
+  <data name="Confirm_RemoveAllMessage" xml:space="preserve">
+    <value>These devices are no longer shared when you plug them in again; attaching one then needs administrator rights once more. Connected devices are not affected. The administrator prompt names the Windows command prompt (cmd.exe), which runs usbipd for all devices at once.</value>
+  </data>
+  <data name="Confirm_RemoveAll" xml:space="preserve">
+    <value>Remove all</value>
+  </data>
+  <data name="UsbipdError_UnbindIncomplete" xml:space="preserve">
+    <value>Some devices are still shared. Try again.</value>
+  </data>
+  <data name="Wsl_Running" xml:space="preserve">
+    <value>WSL is running: {0}</value>
+  </data>
+  <data name="Wsl_Waiting" xml:space="preserve">
+    <value>Waiting for WSL: no WSL 2 distribution is running. Start one to attach devices.</value>
+  </data>
+  <data name="Wsl_NoDistribution" xml:space="preserve">
+    <value>No WSL distribution is installed.</value>
+  </data>
+  <data name="Wsl_NotAvailable" xml:space="preserve">
+    <value>WSL is not available.</value>
+  </data>
+  <data name="AboutPage_IconCredit.Text" xml:space="preserve">
+    <value>App icon: “USB Stick” from Fluent UI System Icons, © 2020 Microsoft Corporation, MIT License. See THIRD-PARTY-NOTICES.md in the app folder.</value>
+  </data>
+  <data name="Wsl_RunningSeveral" xml:space="preserve">
+    <value>WSL is running: {0} – attached devices are available in all of them</value>
+  </data>
+  <data name="Devices_StartServiceFailedTitle" xml:space="preserve">
+    <value>Could not start the service</value>
+  </data>
+  <data name="UsbipdError_WslStartFailed" xml:space="preserve">
+    <value>WSL could not be started. The default distribution must be a WSL 2 distribution.</value>
+    <comment>usbipd error</comment>
+  </data>
+  <data name="SettingsPage_AppearanceHeader.Text" xml:space="preserve">
+    <value>Appearance</value>
+    <comment>Section header</comment>
+  </data>
+  <data name="SettingsPage_Language.Header" xml:space="preserve">
+    <value>Language</value>
+    <comment>Setting</comment>
+  </data>
+  <data name="SettingsPage_LanguageSystem.Content" xml:space="preserve">
+    <value>Use system setting</value>
+    <comment>Language option: Windows display language</comment>
+  </data>
+  <data name="SettingsPage_LanguageEnglish.Content" xml:space="preserve">
+    <value>English</value>
+    <comment>Language option, in its own language</comment>
+  </data>
+  <data name="SettingsPage_LanguageGerman.Content" xml:space="preserve">
+    <value>Deutsch</value>
+    <comment>Language option, in its own language</comment>
+  </data>
+  <data name="SettingsPage_RestartRequired.Title" xml:space="preserve">
+    <value>Restart required</value>
+    <comment>InfoBar after changing the language</comment>
+  </data>
+  <data name="SettingsPage_RestartRequired.Message" xml:space="preserve">
+    <value>The new language is used after restarting Portlotse.</value>
+    <comment>InfoBar after changing the language</comment>
+  </data>
+  <data name="SettingsPage_RestartNow.Content" xml:space="preserve">
+    <value>Restart now</value>
+    <comment>Button</comment>
+  </data>
+  <data name="SettingsPage_RestartNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Restart Portlotse now</value>
+    <comment>Screen reader name</comment>
+  </data>
+  <data name="SettingsPage_StartupHeader.Text" xml:space="preserve">
+    <value>Start and tray</value>
+    <comment>Section header</comment>
+  </data>
+  <data name="SettingsPage_StartWithWindows.Header" xml:space="preserve">
+    <value>Start with Windows</value>
+    <comment>Setting</comment>
+  </data>
+  <data name="SettingsPage_StartMinimized.Header" xml:space="preserve">
+    <value>Start in the tray, without a window</value>
+    <comment>Setting, applies to starting with Windows</comment>
+  </data>
+  <data name="SettingsPage_MinimizeToTray.Header" xml:space="preserve">
+    <value>Keep running in the tray when the window is closed</value>
+    <comment>Setting</comment>
+  </data>
+  <data name="SettingsPage_DevicesHeader.Text" xml:space="preserve">
+    <value>Devices and WSL</value>
+    <comment>Section header</comment>
+  </data>
+  <data name="SettingsPage_PollingInterval.Header" xml:space="preserve">
+    <value>Refresh interval in seconds</value>
+    <comment>Setting</comment>
+  </data>
+  <data name="SettingsPage_PollingIntervalHint.Text" xml:space="preserve">
+    <value>Plugging in and removing devices is noticed immediately. The interval applies to other changes, such as those made with usbipd in a terminal.</value>
+    <comment>Setting description</comment>
+  </data>
+  <data name="SettingsPage_StartWsl.Header" xml:space="preserve">
+    <value>Start WSL when attaching a device</value>
+    <comment>Setting</comment>
+  </data>
+  <data name="SettingsPage_StartWslHint.Text" xml:space="preserve">
+    <value>If no WSL 2 distribution is running, the default distribution is started. It keeps running until you exit Portlotse.</value>
+    <comment>Setting description</comment>
+  </data>
+  <data name="Settings_RestartFailedTitle" xml:space="preserve">
+    <value>Could not restart</value>
+    <comment>Error title</comment>
+  </data>
+  <data name="Settings_AutostartFailedTitle" xml:space="preserve">
+    <value>Could not change starting with Windows</value>
+    <comment>Error title</comment>
+  </data>
+  <data name="Settings_SaveFailedTitle" xml:space="preserve">
+    <value>Could not save the settings</value>
+    <comment>Error title</comment>
+  </data>
+  <data name="Settings_SaveFailedMessage" xml:space="preserve">
+    <value>The changes apply until you exit Portlotse. Details are in the log.</value>
+    <comment>Error message</comment>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Open Portlotse</value>
+    <comment>Tray menu</comment>
+  </data>
+  <data name="Tray_NothingAttached" xml:space="preserve">
+    <value>No device is attached</value>
+    <comment>Tray menu, disabled</comment>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Exit</value>
+    <comment>Tray menu</comment>
+  </data>
+  <data name="UsbipdError_ConnectionLost" xml:space="preserve">
+    <value>The device was lost right after it had been attached.</value>
+    <comment>Auto-attach</comment>
+  </data>
+  <data name="Dialog_Save" xml:space="preserve">
+    <value>Save</value>
+    <comment>Dialog button</comment>
+  </data>
+  <data name="Rename_Title" xml:space="preserve">
+    <value>Rename device</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="Rename_Name" xml:space="preserve">
+    <value>Name</value>
+    <comment>Accessible name of the text box</comment>
+  </data>
+  <data name="Rename_Hint" xml:space="preserve">
+    <value>Leave the field empty to use the name from Windows.</value>
+    <comment>Rename dialog</comment>
+  </data>
+  <data name="RuleDialog_CreateTitle" xml:space="preserve">
+    <value>Auto-attach this device</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="RuleDialog_EditTitle" xml:space="preserve">
+    <value>Edit auto-attach rule</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="RuleDialog_Create" xml:space="preserve">
+    <value>Create rule</value>
+    <comment>Dialog button</comment>
+  </data>
+  <data name="RuleDialog_Name.Header" xml:space="preserve">
+    <value>Name</value>
+    <comment>Rule editor</comment>
+  </data>
+  <data name="RuleDialog_MatchHeader.Text" xml:space="preserve">
+    <value>How the device is recognized</value>
+    <comment>Rule editor</comment>
+  </data>
+  <data name="RuleDialog_Hint.Text" xml:space="preserve">
+    <value>The device is attached when it is plugged in, when Portlotse starts and when WSL starts. If it is not shared yet, Windows asks for administrator rights once.</value>
+    <comment>Rule editor</comment>
+  </data>
+  <data name="RuleMatch_SerialNumber" xml:space="preserve">
+    <value>By VID:PID and serial number</value>
+    <comment>Match type</comment>
+  </data>
+  <data name="RuleMatch_Port" xml:space="preserve">
+    <value>By VID:PID and USB port</value>
+    <comment>Match type</comment>
+  </data>
+  <data name="RuleMatchReason_SerialNumber" xml:space="preserve">
+    <value>This device has a serial number, so it is recognized at every USB port.</value>
+    <comment>Why this match type is used</comment>
+  </data>
+  <data name="RuleMatchReason_Port" xml:space="preserve">
+    <value>This device reports no serial number. Windows identifies it by its USB port, so the rule only applies to the port it is using now.</value>
+    <comment>Why this match type is used</comment>
+  </data>
+  <data name="Rule_Serial" xml:space="preserve">
+    <value>Serial number {0}</value>
+    <comment>{0} = serial number</comment>
+  </data>
+  <data name="Rule_InstanceId" xml:space="preserve">
+    <value>Instance ID {0}</value>
+    <comment>{0} = instance ID</comment>
+  </data>
+  <data name="Rule_EnabledName" xml:space="preserve">
+    <value>Auto-attach {0}</value>
+    <comment>Accessible name; {0} = device</comment>
+  </data>
+  <data name="Rule_RetryName" xml:space="preserve">
+    <value>Try attaching {0} again</value>
+    <comment>Accessible name; {0} = device</comment>
+  </data>
+  <data name="Rule_AllowName" xml:space="preserve">
+    <value>Confirm attaching {0} automatically</value>
+    <comment>Accessible name; {0} = device</comment>
+  </data>
+  <data name="Rule_EditName" xml:space="preserve">
+    <value>Edit the rule for {0}</value>
+    <comment>Accessible name; {0} = device</comment>
+  </data>
+  <data name="Rule_DeleteName" xml:space="preserve">
+    <value>Delete the rule for {0}</value>
+    <comment>Accessible name; {0} = device</comment>
+  </data>
+  <data name="RuleRow_Retry.Content" xml:space="preserve">
+    <value>Retry</value>
+    <comment>Button</comment>
+  </data>
+  <data name="RuleRow_Allow.Content" xml:space="preserve">
+    <value>Confirm…</value>
+    <comment>Button</comment>
+  </data>
+  <data name="RuleRow_Edit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Edit</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="RuleRow_Delete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Delete</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="AutoAttachPage_Add.Content" xml:space="preserve">
+    <value>Add rule</value>
+    <comment>Button</comment>
+  </data>
+  <data name="AutoAttachPage_On.Header" xml:space="preserve">
+    <value>Attach devices automatically</value>
+    <comment>Switch for all rules</comment>
+  </data>
+  <data name="AutoAttachPage_Hint.Text" xml:space="preserve">
+    <value>Also works while the window is closed and Portlotse runs in the tray. A device you detach here stays detached until you plug it in again.</value>
+    <comment>Below the switch</comment>
+  </data>
+  <data name="AutoAttachPage_Empty.Text" xml:space="preserve">
+    <value>There are no rules yet. Add one here or from the menu of a device.</value>
+    <comment>Empty list</comment>
+  </data>
+  <data name="AutoAttach_NoCandidates" xml:space="preserve">
+    <value>No device without a rule</value>
+    <comment>Disabled menu item</comment>
+  </data>
+  <data name="AutoAttach_NotConnectedName" xml:space="preserve">
+    <value>{0} (not connected)</value>
+    <comment>Menu item; {0} = device</comment>
+  </data>
+  <data name="AutoAttach_AllPaused" xml:space="preserve">
+    <value>Auto-attach is paused</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_NotConnected" xml:space="preserve">
+    <value>Not connected</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_Disabled" xml:space="preserve">
+    <value>Turned off</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_Inactive" xml:space="preserve">
+    <value>Waiting for usbipd</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_WaitingForWsl" xml:space="preserve">
+    <value>Waiting for WSL</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_Attaching" xml:space="preserve">
+    <value>Attaching…</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_Attached" xml:space="preserve">
+    <value>Attached to WSL</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_Released" xml:space="preserve">
+    <value>Detached by you. Plug the device in again to attach it automatically.</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_Retrying" xml:space="preserve">
+    <value>Attaching shortly</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_Paused" xml:space="preserve">
+    <value>Paused</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_NeedsConfirmation" xml:space="preserve">
+    <value>This is an input device or a hub. Confirm once that it may be attached automatically.</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachStatus_IncompatibleHub" xml:space="preserve">
+    <value>The device is connected to a hub usbipd does not support. Use another USB port.</value>
+    <comment>Rule state</comment>
+  </data>
+  <data name="AutoAttachError_Retrying" xml:space="preserve">
+    <value>Trying again shortly: {0}</value>
+    <comment>Rule state; {0} = error</comment>
+  </data>
+  <data name="AutoAttachError_Paused" xml:space="preserve">
+    <value>Paused: {0}</value>
+    <comment>Rule state; {0} = error</comment>
+  </data>
+  <data name="Confirm_AutoInputDeviceTitle" xml:space="preserve">
+    <value>Attach {0} automatically?</value>
+    <comment>{0} = device</comment>
+  </data>
+  <data name="Confirm_AutoInputDeviceMessage" xml:space="preserve">
+    <value>This looks like an input device or a hub. Windows will lose it every time it is attached automatically. Make sure you can still operate your computer without it.</value>
+    <comment>Confirmation before creating a rule</comment>
+  </data>
+  <data name="Confirm_AutoInputDevice" xml:space="preserve">
+    <value>Attach automatically</value>
+    <comment>Dialog button</comment>
+  </data>
+  <data name="DeviceMenu_EditRule" xml:space="preserve">
+    <value>Edit auto-attach rule…</value>
+    <comment>Context menu</comment>
+  </data>
+  <data name="DeviceMenu_Rename" xml:space="preserve">
+    <value>Rename…</value>
+    <comment>Context menu</comment>
+  </data>
+  <data name="SettingsPage_ShowNotifications.Header" xml:space="preserve">
+    <value>Notify me about auto-attach</value>
+    <comment>Settings</comment>
+  </data>
+  <data name="Tray_PauseAutoAttach" xml:space="preserve">
+    <value>Pause auto-attach</value>
+    <comment>Tray menu, checked while paused</comment>
+  </data>
+  <data name="Notification_AttachedTitle" xml:space="preserve">
+    <value>{0} attached</value>
+    <comment>{0} = device</comment>
+  </data>
+  <data name="Notification_AttachedMessage" xml:space="preserve">
+    <value>The device is now available in WSL.</value>
+    <comment>Notification</comment>
+  </data>
+  <data name="Notification_PausedTitle" xml:space="preserve">
+    <value>Auto-attach paused: {0}</value>
+    <comment>{0} = device</comment>
+  </data>
+  <data name="Notification_PausedMessage" xml:space="preserve">
+    <value>{0} Open Portlotse to try again.</value>
+    <comment>{0} = error</comment>
+  </data>
+  <data name="AboutPage_LicenseLink.Content" xml:space="preserve">
+    <value>MIT License</value>
+    <comment>Link</comment>
+  </data>
+  <data name="AboutPage_AiNotice.Title" xml:space="preserve">
+    <value>100 % AI-generated</value>
+    <comment>AI disclaimer, title</comment>
+  </data>
+  <data name="AboutPage_AiNotice.Message" xml:space="preserve">
+    <value>The code, tests, documentation and screenshots of this project were written entirely by an AI (Claude Code by Anthropic). The maintainer defined the requirements and tested the results but did not review the code line by line. The app runs usbipd with administrator rights (for bind and unbind). Use at your own risk, without any warranty.</value>
+    <comment>AI disclaimer, same content as in README.md</comment>
+  </data>
+  <data name="AboutPage_IndependentHeader.Text" xml:space="preserve">
+    <value>Independent project</value>
+    <comment>Section header</comment>
+  </data>
+  <data name="AboutPage_Trademarks.Text" xml:space="preserve">
+    <value>Windows, WSL and Windows Subsystem for Linux are trademarks of the Microsoft group of companies. All other trademarks are the property of their respective owners.</value>
+    <comment>Trademark notice, same content as in README.md</comment>
+  </data>
+  <data name="AboutPage_UsbipdLicense.Text" xml:space="preserve">
+    <value>Portlotse does not include usbipd-win; it invokes the separately installed program. usbipd-win is licensed under its own terms (GPL-3.0).</value>
+    <comment>Same content as in README.md</comment>
+  </data>
+  <data name="AboutPage_ThirdPartyHeader.Text" xml:space="preserve">
+    <value>Third-party material</value>
+    <comment>Section header</comment>
+  </data>
+  <data name="AboutPage_FluentIconsLink.Content" xml:space="preserve">
+    <value>Fluent UI System Icons on GitHub</value>
+    <comment>Link</comment>
+  </data>
+  <data name="SettingsPage_UpdatesHeader.Text" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="SettingsPage_CheckForUpdates.Header" xml:space="preserve">
+    <value>Check for updates on startup</value>
+  </data>
+  <data name="SettingsPage_CheckForUpdatesHint.Text" xml:space="preserve">
+    <value>Portlotse asks GitHub (api.github.com) for the latest version at most once a day, but not when it starts in the tray.</value>
+  </data>
+  <data name="SettingsPage_CheckNow.Content" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="SettingsPage_CheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Check for updates now</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>You have the latest version ({0}).</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>The check failed: {0}</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Version {0} is available</value>
+  </data>
+  <data name="Update_CurrentVersion" xml:space="preserve">
+    <value>You are using version {0}.</value>
+  </data>
+  <data name="Update_InstallHint" xml:space="preserve">
+    <value>Portlotse downloads the update, closes to install it and then starts again.</value>
+  </data>
+  <data name="Update_PortableHint" xml:space="preserve">
+    <value>This copy of Portlotse was not installed with the installer. “Update now” opens the download page.</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>What’s new</value>
+  </data>
+  <data name="Update_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Update_DontShowAgain" xml:space="preserve">
+    <value>Don’t show again</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Downloading version {0}…</value>
+  </data>
+  <data name="Update_Installing" xml:space="preserve">
+    <value>Installing version {0}…</value>
+  </data>
+  <data name="Update_InstallingMessage" xml:space="preserve">
+    <value>Portlotse closes and starts again when the update is finished.</value>
+  </data>
+  <data name="Update_FailedTitle" xml:space="preserve">
+    <value>The update did not work</value>
+  </data>
+  <data name="Update_OpenPage" xml:space="preserve">
+    <value>Open download page</value>
+  </data>
+  <data name="UpdateBar_Progress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Progress of the update</value>
+  </data>
+  <data name="UpdateError_DownloadFailed" xml:space="preserve">
+    <value>The download failed: {0}</value>
+  </data>
+  <data name="UpdateError_HashMismatch" xml:space="preserve">
+    <value>The downloaded file is not the published one (SHA256 check failed) and was deleted.</value>
+  </data>
+  <data name="UpdateError_InstallerFailed" xml:space="preserve">
+    <value>The installer did not finish the update: {0}</value>
+  </data>
+</root>

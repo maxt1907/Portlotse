@@ -1,0 +1,3 @@
+usbipd: info: Device with hardware-id '1a86:7523' found at busid '1-4'.
+usbipd: info: Device with hardware-id '1a86:7523' found at busid '1-6'.
+usbipd: error: Multiple devices with hardware-id '1a86:7523' were found; disambiguate by using '--busid'.

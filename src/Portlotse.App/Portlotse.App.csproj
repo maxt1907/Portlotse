@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- WinUI 3 app, unpackaged, Windows App SDK self-contained. Built on Windows only (CI). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>Portlotse.App</RootNamespace>
+    <AssemblyName>Portlotse</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\app-icon.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <!-- .NET satellite assemblies; the Windows App SDK ignores this, see ExcludeUnusedWindowsAppSdkLanguages. -->
+    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- Solution builds (e.g. "dotnet test Portlotse.sln") come in without a RID/platform. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == ''">
+    <RuntimeIdentifier Condition="'$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' != 'ARM64'">win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <!-- The core package without H.NotifyIcon.WinUI: tray icon and menu must work without a XAML window. -->
+    <PackageReference Include="H.NotifyIcon" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Loaded from disk at runtime (window, taskbar and title bar icon). -->
+    <Content Include="..\..\assets\app-icon.ico;..\..\assets\app-icon-48.png">
+      <Link>Assets\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The license of the icon requires shipping its notice. -->
+    <Content Include="..\..\THIRD-PARTY-NOTICES.md">
+      <Link>THIRD-PARTY-NOTICES.md</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Portlotse.Core\Portlotse.Core.csproj" />
+    <ProjectReference Include="..\Portlotse.Windows\Portlotse.Windows.csproj" />
+  </ItemGroup>
+
+  <!--
+    The self-contained Windows App SDK copies the control texts (*.mui) of all its languages. It has no property for
+    that, but skips the files listed in MicrosoftWindowsAppSDKFilesExcluded
+    (Microsoft.WindowsAppSDK.SelfContained.targets).
+  -->
+  <Target Name="ExcludeUnusedWindowsAppSdkLanguages"
+          BeforeTargets="AddMicrosoftWindowsAppSDKPayloadFilesFromComponents"
+          DependsOnTargets="GetWindowsAppSDKNativePlatform">
+    <ItemGroup>
+      <_WindowsAppSdkNativeFolder Include="@(WindowsAppSdkComponentPackages->'%(Identity)runtimes-framework\win-$(NativePlatform)\native\')" />
+      <MicrosoftWindowsAppSDKFilesExcluded
+        Include="%(_WindowsAppSdkNativeFolder.Identity)**\*.mui"
+        Exclude="%(_WindowsAppSdkNativeFolder.Identity)en-us\*.mui;%(_WindowsAppSdkNativeFolder.Identity)de-DE\*.mui" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,9 @@
+{
+  "solution": {
+    "path": "Portlotse.sln",
+    "projects": [
+      "src\\Portlotse.Core\\Portlotse.Core.csproj",
+      "tests\\Portlotse.Core.Tests\\Portlotse.Core.Tests.csproj"
+    ]
+  }
+}

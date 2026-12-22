@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # On main, a run may be replacing the nightly files.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  core-linux:
+    name: Core (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: dotnet test Portlotse.Linux.slnf -c Release --logger "console;verbosity=normal"
+
+  windows:
+    name: App (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: dotnet test Portlotse.sln -c Release
+      - name: Publish
+        shell: pwsh
+        env:
+          LABEL: ${{ github.event_name == 'push' && 'nightly' || 'ci' }}
+          # Pull request runs check out a merge commit; show the head commit of the branch instead.
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          $version = ./.github/scripts/build-version.ps1 -Label $env:LABEL -RunNumber $env:GITHUB_RUN_NUMBER -Commit $env:COMMIT
+          "VERSION=$version" | Out-File $env:GITHUB_ENV -Append
+          dotnet publish src/Portlotse.App -c Release -r win-x64 -p:Platform=x64 --self-contained "-p:Version=$version" -o out
+      - name: Smoke test
+        shell: pwsh
+        run: .github/scripts/smoke-test.ps1 -AppFolder out -OutputFolder smoke
+      - name: Capture screenshots
+        shell: pwsh
+        run: .github/scripts/capture.ps1 -AppFolder out -OutputFolder smoke/capture
+      - name: Upload smoke test screenshots
+        if: always() && hashFiles('smoke/**/*.png') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-test
+          path: smoke/
+          retention-days: 14
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: Portlotse-win-x64
+          path: out/
+          retention-days: 14
+      # Fixed names, so the links to the nightly files stay the same.
+      - name: Package
+        shell: pwsh
+        run: .github/scripts/package.ps1 -AppFolder out -OutputFolder dist -Version $env:VERSION -Name Portlotse-nightly-win-x64
+      - name: Test the installer
+        shell: pwsh
+        run: .github/scripts/test-installer.ps1 -Setup dist/Portlotse-nightly-win-x64-setup.exe
+      - name: Upload packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: dist/
+          retention-days: 14
+
+  nightly:
+    name: Nightly pre-release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [core-linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: dist
+      - name: Replace the nightly release
+        run: |
+          cat > notes.md <<EOF
+          > [!CAUTION]
+          > **Untested development build.** Created automatically from the latest commit on \`main\` and replaced with every change. Nobody has tried it on real hardware. For normal use, take the [latest release](https://github.com/$GH_REPO/releases/latest).
+
+          Commit: $GITHUB_SHA
+          Built: $(date -u +'%Y-%m-%d %H:%M UTC')
+
+          > 100 % AI-generated. Use at your own risk. Not a Microsoft product.
+          EOF
+
+          # The tag has to follow, otherwise the source code archives would show an old commit.
+          if gh api "repos/$GH_REPO/git/ref/tags/nightly" --silent 2>/dev/null; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/nightly" -f sha="$GITHUB_SHA" -F force=true --silent
+          else
+            gh api "repos/$GH_REPO/git/refs" -f ref=refs/tags/nightly -f sha="$GITHUB_SHA" --silent
+          fi
+
+          title='Nightly (untested)'
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release edit nightly --title "$title" --notes-file notes.md --prerelease
+          else
+            gh release create nightly --verify-tag --title "$title" --notes-file notes.md --prerelease
+          fi
+          gh release upload nightly dist/* --clobber

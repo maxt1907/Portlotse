@@ -1,0 +1,1 @@
+usbipd: error: This program only works with WSL 2 distributions. Learn how to upgrade at https://learn.microsoft.com/windows/wsl/basic-commands#set-wsl-version-to-1-or-2.

@@ -1,0 +1,6 @@
+# Keep synthetic/real usbipd output byte-exact (CRLF, no normalization).
+tests/Fixtures/*.json -text
+tests/Fixtures/*.txt -text
+tests/Fixtures/errors/*.txt -text
+tests/Fixtures/real/** -text
+tests/Fixtures/github/** -text

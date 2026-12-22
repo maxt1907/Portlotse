@@ -1,0 +1,157 @@
+﻿{
+  "Devices": [
+    {
+      "BusId": "9-1",
+      "ClientIPAddress": "172.21.82.124",
+      "Description": "USB Serial Converter",
+      "InstanceId": "USB\\VID_0403&PID_6001\\TESTSERIAL01",
+      "IsForced": false,
+      "PersistedGuid": "333412f3-9a7b-40f4-963f-0eb05a3b6680",
+      "StubInstanceId": "USB\\VID_80EE&PID_CAFE\\TESTSERIAL01"
+    },
+    {
+      "BusId": "14-4",
+      "ClientIPAddress": null,
+      "Description": "USB2 Controller Hub",
+      "InstanceId": "USB\\VID_0424&PID_7240\\C&3AD52A0&0&4",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "12-5",
+      "ClientIPAddress": null,
+      "Description": "USB2 Controller Hub, USB-Eingabeger├ñt",
+      "InstanceId": "USB\\VID_0424&PID_7260\\B&5C013DE&0&5",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "15-1",
+      "ClientIPAddress": null,
+      "Description": "Xbox Controller",
+      "InstanceId": "USB\\VID_045E&PID_0B12\\TESTSERIAL02",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "15-3",
+      "ClientIPAddress": null,
+      "Description": "LIGHTSPEED Receiver, USB-Eingabeger├ñt",
+      "InstanceId": "USB\\VID_046D&PID_C547\\C&143978B9&0&3",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "14-3",
+      "ClientIPAddress": null,
+      "Description": "USB-Massenspeicherger├ñt",
+      "InstanceId": "USB\\VID_058F&PID_6387\\TESTSERIAL03",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "4-2",
+      "ClientIPAddress": null,
+      "Description": "ASIX USB to Gigabit Ethernet Family Adapter",
+      "InstanceId": "USB\\VID_0B95&PID_1790\\TESTSERIAL04",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "13-5",
+      "ClientIPAddress": null,
+      "Description": "USB-Eingabeger├ñt",
+      "InstanceId": "USB\\VID_0BDA&PID_1100\\B&21BF4190&0&5",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "9-4",
+      "ClientIPAddress": null,
+      "Description": "Realtek USB Audio",
+      "InstanceId": "USB\\VID_0BDA&PID_402E\\TESTSERIAL05",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "10-2",
+      "ClientIPAddress": null,
+      "Description": "Realtek USB GbE Family Controller #3",
+      "InstanceId": "USB\\VID_0BDA&PID_8153\\TESTSERIAL06",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "11-2",
+      "ClientIPAddress": null,
+      "Description": "Realtek USB GbE Family Controller",
+      "InstanceId": "USB\\VID_0BDA&PID_8153\\TESTSERIAL07",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "4-4",
+      "ClientIPAddress": null,
+      "Description": "Realtek USB GbE Family Controller #2",
+      "InstanceId": "USB\\VID_0BDA&PID_8153\\TESTSERIAL08",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "1-6",
+      "ClientIPAddress": null,
+      "Description": "Integrated Webcam",
+      "InstanceId": "USB\\VID_0C45&PID_6A11\\5&2E5ADBDC&0&6",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "1-9",
+      "ClientIPAddress": null,
+      "Description": "Goodix MOC Fingerprint",
+      "InstanceId": "USB\\VID_27C6&PID_63AC\\TESTSERIAL09",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "6-5",
+      "ClientIPAddress": null,
+      "Description": "USB-Eingabeger├ñt, Dell Thunderbolt Dock WD19TB",
+      "InstanceId": "USB\\VID_413C&PID_B06E\\TESTSERIAL10",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "9-5",
+      "ClientIPAddress": null,
+      "Description": "USB-Eingabeger├ñt",
+      "InstanceId": "USB\\VID_413C&PID_B06F\\TESTSERIAL11",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "1-10",
+      "ClientIPAddress": null,
+      "Description": "Intel(R) Wireless Bluetooth(R)",
+      "InstanceId": "USB\\VID_8087&PID_0033\\5&2E5ADBDC&0&10",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    }
+  ]
+}

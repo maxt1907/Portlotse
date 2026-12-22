@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Portlotse.App.Views.DevicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Portlotse.App.ViewModels">
+    <Page.Resources>
+        <Style x:Key="BadgeStyle" TargetType="Border">
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Padding="36,24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Uid="DevicesPage_Header" Style="{ThemeResource TitleTextBlockStyle}" />
+            <Button x:Uid="DevicesPage_Refresh" Grid.Column="1" Command="{x:Bind ViewModel.RefreshCommand}" />
+        </Grid>
+
+        <InfoBar
+            Grid.Row="1"
+            Severity="Error"
+            Title="{x:Bind ViewModel.ErrorTitle, Mode=OneWay}"
+            IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}">
+            <InfoBar.ActionButton>
+                <Button
+                    x:Uid="SetupPage_StartService"
+                    Command="{x:Bind ViewModel.StartServiceCommand}"
+                    Visibility="{x:Bind ViewModel.ShowStartService, Mode=OneWay}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+
+        <ListView
+            x:Name="DeviceList"
+            Grid.Row="2"
+            ItemsSource="{x:Bind ViewModel.Devices}"
+            SelectionMode="Single"
+            ContextRequested="OnDeviceContextRequested">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.Header>
+                <StackPanel Spacing="16" Margin="0,0,0,8">
+                    <Border
+                        Padding="16,12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{ThemeResource OverlayCornerRadius}">
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Uid="DevicesPage_AttachedHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                            <TextBlock
+                                Text="{x:Bind ViewModel.WslStatusText, Mode=OneWay}"
+                                AutomationProperties.LiveSetting="Polite"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                x:Uid="DevicesPage_NothingAttached"
+                                Style="{ThemeResource BodyTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Visibility="{x:Bind ViewModel.HasNothingAttached, Mode=OneWay}" />
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.AttachedDevices}" IsTabStop="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DeviceItemViewModel">
+                                        <Grid Padding="0,4" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{ThemeResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    Text="{x:Bind Details, Mode=OneWay}"
+                                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                                <ProgressRing Width="20" Height="20" IsActive="{x:Bind IsBusy, Mode=OneWay}" Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                                                <Button
+                                                    x:Uid="DeviceRow_Cancel"
+                                                    AutomationProperties.Name="{x:Bind CancelButtonName, Mode=OneWay}"
+                                                    Command="{x:Bind CancelCommand}"
+                                                    IsEnabled="{x:Bind CanCancel, Mode=OneWay}"
+                                                    Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                                                <Button
+                                                    x:Uid="DeviceRow_Detach"
+                                                    AutomationProperties.Name="{x:Bind DetachButtonName, Mode=OneWay}"
+                                                    Command="{x:Bind DetachCommand}"
+                                                    Visibility="{x:Bind ShowDetachButton, Mode=OneWay}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Uid="DevicesPage_ConnectedHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                </StackPanel>
+            </ListView.Header>
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:DeviceItemViewModel">
+                    <Grid Padding="0,8" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock
+                                Text="{x:Bind Details, Mode=OneWay}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+
+                        <!--  State badge: one border per color, so theme resources keep working  -->
+                        <Grid Grid.Column="1" Visibility="{x:Bind ShowStateBadge, Mode=OneWay}">
+                            <Border
+                                Style="{StaticResource BadgeStyle}"
+                                Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}"
+                                Visibility="{x:Bind IsAttachedBadge, Mode=OneWay}">
+                                <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Style="{ThemeResource CaptionTextBlockStyle}" />
+                            </Border>
+                            <Border
+                                Style="{StaticResource BadgeStyle}"
+                                Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}"
+                                Visibility="{x:Bind IsSharedBadge, Mode=OneWay}">
+                                <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Style="{ThemeResource CaptionTextBlockStyle}" />
+                            </Border>
+                            <Border
+                                Style="{StaticResource BadgeStyle}"
+                                Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}"
+                                Visibility="{x:Bind IsNeutralBadge, Mode=OneWay}">
+                                <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Style="{ThemeResource CaptionTextBlockStyle}" />
+                            </Border>
+                        </Grid>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <ProgressRing Width="20" Height="20" IsActive="{x:Bind IsBusy, Mode=OneWay}" Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                            <Button
+                                x:Uid="DeviceRow_Cancel"
+                                AutomationProperties.Name="{x:Bind CancelButtonName, Mode=OneWay}"
+                                Command="{x:Bind CancelCommand}"
+                                IsEnabled="{x:Bind CanCancel, Mode=OneWay}"
+                                Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                            <Button
+                                x:Uid="DeviceRow_Attach"
+                                AutomationProperties.Name="{x:Bind AttachButtonName, Mode=OneWay}"
+                                Command="{x:Bind AttachCommand}"
+                                Visibility="{x:Bind ShowAttachButton, Mode=OneWay}" />
+                            <Button
+                                x:Uid="DeviceRow_Detach"
+                                AutomationProperties.Name="{x:Bind DetachButtonName, Mode=OneWay}"
+                                Command="{x:Bind DetachCommand}"
+                                Visibility="{x:Bind ShowDetachButton, Mode=OneWay}" />
+                        </StackPanel>
+
+                        <Button
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            Tag="{x:Bind}"
+                            AutomationProperties.Name="{x:Bind MoreButtonName, Mode=OneWay}"
+                            Click="OnMoreClick">
+                            <FontIcon Glyph="&#xE712;" />
+                        </Button>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+            <ListView.Footer>
+                <StackPanel Spacing="16" Margin="0,8,0,0">
+                    <TextBlock
+                        x:Uid="DevicesPage_Empty"
+                        Style="{ThemeResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
+                    <Expander
+                        Header="{x:Bind ViewModel.SavedHeader, Mode=OneWay}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Visibility="{x:Bind ViewModel.HasSaved, Mode=OneWay}">
+                        <StackPanel Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                                <ProgressRing
+                                    Width="20"
+                                    Height="20"
+                                    IsActive="{x:Bind ViewModel.IsRemovingSaved, Mode=OneWay}"
+                                    Visibility="{x:Bind ViewModel.IsRemovingSaved, Mode=OneWay}" />
+                                <Button
+                                    x:Uid="DevicesPage_CancelRemoveAll"
+                                    Command="{x:Bind ViewModel.CancelRemoveAllSavedCommand}"
+                                    Visibility="{x:Bind ViewModel.IsRemovingSaved, Mode=OneWay}" />
+                                <Button
+                                    x:Uid="DevicesPage_RemoveAll"
+                                    Command="{x:Bind ViewModel.RemoveAllSavedCommand}"
+                                    Visibility="{x:Bind ViewModel.CanRemoveAllSaved, Mode=OneWay}" />
+                            </StackPanel>
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.SavedDevices}" IsTabStop="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DeviceItemViewModel">
+                                        <Grid Padding="0,4" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{ThemeResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    Text="{x:Bind Details, Mode=OneWay}"
+                                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                <TextBlock
+                                                    Text="{x:Bind LastSeenText, Mode=OneWay}"
+                                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                                <ProgressRing Width="20" Height="20" IsActive="{x:Bind IsBusy, Mode=OneWay}" Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                                                <Button
+                                                    x:Uid="DeviceRow_Cancel"
+                                                    AutomationProperties.Name="{x:Bind CancelButtonName, Mode=OneWay}"
+                                                    Command="{x:Bind CancelCommand}"
+                                                    IsEnabled="{x:Bind CanCancel, Mode=OneWay}"
+                                                    Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                                                <Button
+                                                    x:Uid="DeviceRow_Remove"
+                                                    AutomationProperties.Name="{x:Bind RemoveButtonName, Mode=OneWay}"
+                                                    Command="{x:Bind UnbindCommand}"
+                                                    Visibility="{x:Bind IsIdle, Mode=OneWay}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <HyperlinkButton
+                                Content="{x:Bind ViewModel.ShowAllSavedText, Mode=OneWay}"
+                                Command="{x:Bind ViewModel.ShowAllSavedCommand}"
+                                Visibility="{x:Bind ViewModel.HasMoreSaved, Mode=OneWay}" />
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </ListView.Footer>
+        </ListView>
+    </Grid>
+</Page>

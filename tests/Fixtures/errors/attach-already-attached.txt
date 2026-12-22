@@ -1,0 +1,1 @@
+usbipd: error: Device with busid '1-4' is already attached to a client.
