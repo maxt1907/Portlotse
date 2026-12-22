@@ -1,10 +1,12 @@
+using System.Text.RegularExpressions;
+
 namespace Portlotse.Core.Usbipd;
 
 /// <summary>
 /// One device from <c>usbipd state</c>, with a few details added. Value equality: two snapshots of the same device are equal
 /// if nothing about it changed.
 /// </summary>
-public sealed record UsbDevice
+public sealed partial record UsbDevice
 {
     /// <summary>Bus ID (<c>1-3</c>), <see cref="Usbipd.BusId.IncompatibleHub"/>, or <c>null</c> if not connected.</summary>
     public string? BusId { get; init; }
@@ -29,6 +31,19 @@ public sealed record UsbDevice
     /// Windows, then the instance ID.
     /// </summary>
     public string DisplayName => ReportedName ?? (Description.Length > 0 ? Description : InstanceId);
+
+    /// <summary>
+    /// The COM ports of a serial device, e.g. <c>COM3</c>, or <c>null</c>. Windows only tells them as part of
+    /// <see cref="Description"/>; composite devices can have several.
+    /// </summary>
+    public string? ComPorts
+    {
+        get
+        {
+            var ports = ComPort().Matches(Description);
+            return ports.Count == 0 ? null : string.Join(", ", ports.Select(p => p.Groups[1].Value).Distinct());
+        }
+    }
 
     /// <summary>PnP instance ID, upper case. Stable identity of the device.</summary>
     public required string InstanceId { get; init; }
@@ -89,4 +104,7 @@ public sealed record UsbDevice
         { IsBound: true } => UsbDeviceState.Shared,
         _ => UsbDeviceState.NotShared,
     };
+
+    [GeneratedRegex(@"\((COM[0-9]+)\)", RegexOptions.CultureInvariant)]
+    private static partial Regex ComPort();
 }

@@ -18,6 +18,10 @@ indent_size = 4
 end_of_line = crlf
 indent_style = tab
 
+[*.iss]
+# Inno Setup recognizes UTF-8 by the byte order mark.
+charset = utf-8-bom
+
 [*.cs]
 csharp_style_namespace_declarations = file_scoped:warning
 dotnet_style_qualification_for_field = false:suggestion

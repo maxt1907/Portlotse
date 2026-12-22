@@ -92,7 +92,7 @@ public sealed partial class DeviceItemViewModel : ObservableObject
         Name = _owner.NameOf(device);
         StateText = _localizer.Describe(device.State);
 
-        var parts = new List<string>(3);
+        var parts = new List<string>(4);
         if (device.Vendor is { } vendor)
         {
             parts.Add(vendor);
@@ -106,6 +106,11 @@ public sealed partial class DeviceItemViewModel : ObservableObject
         if (device.HasUsableBusId)
         {
             parts.Add(_localizer.Format("Device_BusId", device.BusId));
+        }
+
+        if (device.ComPorts is { } ports)
+        {
+            parts.Add(ports);
         }
 
         Details = string.Join(" · ", parts);

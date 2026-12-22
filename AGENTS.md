@@ -106,7 +106,7 @@ Licensing: usbipd-win is GPL-3.0. We **do not bundle** it; we only invoke it as 
 
 - Priority everywhere (list, tray, notifications, rules): alias (`DeviceAliases`) > name reported by the device > `usbipd` description > instance ID. Always use `DeviceAliases.NameOf`; `UsbDevice.DisplayName` is the same without the alias.
 - `DeviceDetailsResolver` adds `ReportedName` and `Vendor` to every snapshot before `DeviceStateService` applies it. The reported name (`DEVPKEY_Device_BusReportedDeviceDesc`) is looked up once, and again when the device is plugged in or detached. A lookup that takes longer than 1 s does not delay the list.
-- Second line of a device: vendor · VID:PID · bus ID; the vendor is omitted if unknown.
+- Second line of a device: vendor · VID:PID · bus ID · COM port; whatever is unknown is omitted. The COM port is part of the usbipd description (`UsbDevice.ComPorts`).
 - Vendors come from `assets/usb.ids` (linux-usb.org, 3-clause BSD), shipped unmodified. `update-usb-ids.ps1` replaces it when a release is built; if that fails, the committed file is used. Run the script by hand to update the committed one.
 - The search (`DeviceSearch`, Ctrl+F) filters the connected and the saved devices, never the "Attached to WSL" section. "Remove all" is hidden while searching, because it removes all shares.
 
@@ -119,13 +119,14 @@ Licensing: usbipd-win is GPL-3.0. We **do not bundle** it; we only invoke it as 
 - Input devices and hubs are only attached after the user confirmed it when creating the rule (`AllowInputDevice`).
 - Notifications: `AppNotificationManager` (no manifest or extra package needed when unpackaged and self-contained; not available elevated), otherwise the tray icon. The demo always uses the tray icon.
 - If no WSL distro is running: show "Waiting for WSL"; optionally start the default distro (setting, off by default).
+- Tray menu: attached devices (detach), up to 5 devices that can be attached, the most recently plugged in first (`RecentDevices`), open, pause auto-attach, exit. The confirmation for input devices opens the window.
 - Keeps running in the tray when the window is closed (setting "Minimize to tray"). Closing only hides the window; it is created once and reused. Destroying it was measured and is not worth it: about 1 MB saved, and WinUI leaks memory and handles per window.
 
 ## UI
 
 - `NavigationView` on the left: **Devices**, **Auto-attach**, **Settings**; **About** at the bottom.
 - `MicaBackdrop`, custom title bar (`ExtendsContentIntoTitleBar`).
-- Device list: search box, name, vendor, VID:PID, bus ID, state badge, action button (Attach/Detach), context menu (Bind, Unbind, Create auto-attach rule, Copy instance ID).
+- Device list: search box, name, vendor, VID:PID, bus ID, COM port, state badge, action button (Attach/Detach), context menu (Bind, Unbind, Create auto-attach rule, Copy instance ID).
 - Header section "Attached to WSL" shows what is currently attached.
 - Running action: `ProgressRing` on the device, button disabled, cancellable. Errors as `InfoBar`, never as a blocking dialog.
 - No fixed pixel font sizes, only theme resources (`BodyTextBlockStyle` etc.); layout scales with DPI and text size.
@@ -162,7 +163,8 @@ Contents: language, theme, polling interval, minimize to tray, start minimized, 
 - New version: dialog with "Update now", "What's new" (the dialog stays open), "Not now" and "Don't show again", which turns the setting off.
 - "Update now" installs only if `InstallLocation` of the installer's uninstall entry is the folder of the running app; otherwise it opens the release page. The installer is downloaded to `%LOCALAPPDATA%\Portlotse\updates` and only started if it matches its `.sha256` file.
 - The installer runs with `/SILENT /RELAUNCH=1`: it ends the app with `--exit`, replaces the files and starts the app again. `/RELAUNCH` is our own option in `Portlotse.iss`; other silent installations (winget) do not start the app.
-- Progress and errors are shown in the `UpdateBar` above the pages, not in a dialog.
+- "Check now" in the settings shows its result below the button as an `InfoBar` (up to date / new version with "Update now" and "What's new" / check failed), without a dialog.
+- Progress and errors of an update are shown in the `UpdateBar` above the pages, not in a dialog.
 - Nothing but the User-Agent `Portlotse` is sent. Any further request to the internet has to be described in the README under "Privacy".
 - `--demo` never contacts GitHub; `--demo --demo-update` shows the dialog.
 
@@ -190,8 +192,8 @@ Contents: language, theme, polling interval, minimize to tray, start minimized, 
 - Merging creates the tag `vX.Y.Z` and a draft release. The same workflow then updates `usb.ids`, tests, publishes self-contained win-x64, packages, tests the installer, uploads the files and publishes the release. If that fails, the release stays a draft: re-run the failed job.
 - Requires the repository setting *Actions → General → Allow GitHub Actions to create and approve pull requests*.
 - Whatever `GITHUB_TOKEN` does starts no other workflow, except that CI on a pull request created with it waits for "Approve workflows to run". That is acceptable without a personal access token: the release pull request only changes the changelog and the manifest, and the release job runs all tests itself.
-- Files (`.github/scripts/package.ps1`, identical for releases and nightly builds): portable ZIP and Inno Setup installer (`installer/Portlotse.iss`), each with a `.sha256`. No `.pdb` files. Inno Setup is preinstalled on `windows-latest`.
-- Installer: per user, no admin, `%LOCALAPPDATA%\Programs\Portlotse`. It ends the running app with `Portlotse.exe --exit` before upgrading and uninstalling; closing the window would only hide it in the tray. The autostart task is only offered for a new installation, afterwards the setting in the app decides. Never change the `AppId`. The app finds its installation by the `AppId`, too, and installed versions download the installer by its name `Portlotse-<version>-win-x64-setup.exe`: do not rename it. `test-installer.ps1` covers install, upgrade, update from within the app and uninstall.
+- Files (`.github/scripts/package.ps1`, identical for releases and nightly builds): `Portlotse-<version>-portable-win-x64.zip` and the Inno Setup installer `Portlotse-<version>-setup-win-x64.exe` (`installer/Portlotse.iss`), each with a `.sha256`; `nightly` instead of the version for nightly builds. No `.pdb` files. Inno Setup is preinstalled on `windows-latest`.
+- Installer: per user, no admin, `%LOCALAPPDATA%\Programs\Portlotse`. It ends the running app with `Portlotse.exe --exit` before upgrading and uninstalling; closing the window would only hide it in the tray. The autostart task is only offered for a new installation, afterwards the setting in the app decides. It shows the license and a page with the AI and independence notice, except in silent mode. Never change the `AppId`. The app finds its installation by the `AppId`, too, and installed versions look for the installer by the end of its name, `*-setup-win-x64.exe`, with a `.sha256` file of the same name: keep that ending. `test-installer.ps1` covers the notice, install, upgrade, update from within the app and uninstall.
 - **Nightly:** every push to `main` with green CI replaces the files of the pre-release `nightly` and moves its tag.
 - The version comes from the tag (`-p:Version=`) and is shown on the About page. Other builds are named after the next patch version (`build-version.ps1`), e.g. `0.1.1-nightly.123+abc1234`.
 - Publish output: `SatelliteResourceLanguages` only affects .NET assemblies. The language folders of the Windows App SDK are removed by the target `ExcludeUnusedWindowsAppSdkLanguages` in `Portlotse.App.csproj`.

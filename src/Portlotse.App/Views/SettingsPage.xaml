@@ -40,6 +40,53 @@
                 <RadioButton x:Uid="SettingsPage_ThemeDark" />
             </RadioButtons>
 
+            <TextBlock x:Uid="SettingsPage_UpdatesHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <StackPanel Spacing="4">
+                <ToggleSwitch
+                    x:Uid="SettingsPage_CheckForUpdates"
+                    AutomationProperties.AutomationId="CheckForUpdates"
+                    IsOn="{x:Bind Updates.CheckOnStartup, Mode=TwoWay}" />
+                <TextBlock
+                    x:Uid="SettingsPage_CheckForUpdatesHint"
+                    Style="{ThemeResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button
+                    x:Uid="SettingsPage_CheckNow"
+                    AutomationProperties.AutomationId="CheckNow"
+                    Command="{x:Bind Updates.CheckNowCommand}" />
+                <ProgressRing
+                    x:Uid="SettingsPage_Checking"
+                    Width="20"
+                    Height="20"
+                    IsActive="{x:Bind Updates.CheckNowCommand.IsRunning, Mode=OneWay}" />
+            </StackPanel>
+            <InfoBar
+                AutomationProperties.AutomationId="CheckResult"
+                SizeChanged="OnCheckResultSizeChanged"
+                IsClosable="False"
+                IsOpen="{x:Bind Updates.IsCheckResultOpen, Mode=OneWay}"
+                Message="{x:Bind Updates.CheckMessage, Mode=OneWay}"
+                Severity="{x:Bind Updates.CheckSeverity, Mode=OneWay}"
+                Title="{x:Bind Updates.CheckTitle, Mode=OneWay}">
+                <InfoBar.Content>
+                    <StackPanel
+                        Margin="0,0,0,16"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{x:Bind Updates.HasFoundUpdate, Mode=OneWay}">
+                        <Button
+                            x:Uid="SettingsPage_UpdateNow"
+                            AutomationProperties.AutomationId="UpdateNow"
+                            Command="{x:Bind Updates.UpdateFoundCommand}"
+                            Style="{ThemeResource AccentButtonStyle}" />
+                        <HyperlinkButton x:Uid="SettingsPage_WhatsNew" Command="{x:Bind Updates.ShowNewsCommand}" />
+                    </StackPanel>
+                </InfoBar.Content>
+            </InfoBar>
+
             <TextBlock x:Uid="SettingsPage_StartupHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
             <ToggleSwitch x:Uid="SettingsPage_StartWithWindows" IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}" />
             <ToggleSwitch
@@ -73,37 +120,6 @@
                     TextWrapping="Wrap" />
             </StackPanel>
             <ToggleSwitch x:Uid="SettingsPage_ShowNotifications" IsOn="{x:Bind ViewModel.ShowNotifications, Mode=TwoWay}" />
-
-            <TextBlock x:Uid="SettingsPage_UpdatesHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
-            <StackPanel Spacing="4">
-                <ToggleSwitch
-                    x:Uid="SettingsPage_CheckForUpdates"
-                    AutomationProperties.AutomationId="CheckForUpdates"
-                    IsOn="{x:Bind Updates.CheckOnStartup, Mode=TwoWay}" />
-                <TextBlock
-                    x:Uid="SettingsPage_CheckForUpdatesHint"
-                    Style="{ThemeResource CaptionTextBlockStyle}"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    TextWrapping="Wrap" />
-            </StackPanel>
-            <Grid ColumnSpacing="12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Button
-                    x:Uid="SettingsPage_CheckNow"
-                    AutomationProperties.AutomationId="CheckNow"
-                    Command="{x:Bind Updates.CheckNowCommand}" />
-                <TextBlock
-                    Grid.Column="1"
-                    VerticalAlignment="Center"
-                    AutomationProperties.AutomationId="CheckResult"
-                    AutomationProperties.LiveSetting="Polite"
-                    Style="{ThemeResource BodyTextBlockStyle}"
-                    Text="{x:Bind Updates.CheckResult, Mode=OneWay}"
-                    TextWrapping="Wrap" />
-            </Grid>
         </StackPanel>
     </ScrollViewer>
 </Page>

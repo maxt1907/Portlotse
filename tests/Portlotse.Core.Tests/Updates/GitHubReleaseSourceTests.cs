@@ -6,10 +6,14 @@ using Xunit;
 
 namespace Portlotse.Core.Tests.Updates;
 
-/// <summary>The files in <c>Fixtures/github</c> are unchanged answers of the GitHub API.</summary>
+/// <summary>
+/// The files in <c>Fixtures/github</c> are unchanged answers of the GitHub API. The installer of 0.1.0 still had another
+/// name, so <see cref="Latest"/> replaces that.
+/// </summary>
 public class GitHubReleaseSourceTests
 {
-    private static readonly string Latest = Fixture.Read("github/release-latest.json");
+    internal static readonly string Latest = Fixture.Read("github/release-latest.json")
+        .Replace("win-x64-setup.exe", "setup-win-x64.exe", StringComparison.Ordinal);
 
     [Fact]
     public async Task Reads_the_latest_release()
@@ -23,9 +27,9 @@ public class GitHubReleaseSourceTests
             new ReleaseVersion(new Version(0, 1, 0), false),
             new Uri("https://github.com/maxt1907/Portlotse/releases/tag/v0.1.0"),
             new SetupFile(
-                "Portlotse-0.1.0-win-x64-setup.exe",
-                new Uri(Files + "Portlotse-0.1.0-win-x64-setup.exe"),
-                new Uri(Files + "Portlotse-0.1.0-win-x64-setup.exe.sha256"))));
+                "Portlotse-0.1.0-setup-win-x64.exe",
+                new Uri(Files + "Portlotse-0.1.0-setup-win-x64.exe"),
+                new Uri(Files + "Portlotse-0.1.0-setup-win-x64.exe.sha256"))));
         http.Requests.Should().ContainSingle().Which.RequestUri.Should().Be("https://api.github.com/repos/maxt1907/Portlotse/releases/latest");
     }
 
@@ -66,8 +70,11 @@ public class GitHubReleaseSourceTests
         GitHubReleaseSource.Parse(Replace(old, @new)).Should().BeNull();
 
     [Theory]
-    [InlineData("setup.exe\"", "setup.msi\"")]
-    [InlineData("setup.exe.sha256\"", "setup.exe.md5\"")]
+    [InlineData("-setup-win-x64.exe\"", "-setup-win-x64.msi\"")]
+    [InlineData("-setup-win-x64.exe\"", "-setup-win-arm64.exe\"")]
+    [InlineData("-setup-win-x64.exe.sha256\"", "-setup-win-x64.exe.md5\"")]
+    [InlineData("\"name\":\"Portlotse-0.1.0", "\"name\":\"../Portlotse-0.1.0")]
+    [InlineData("\"name\":\"Portlotse-0.1.0", "\"name\":\"C:\\\\Portlotse-0.1.0")]
     [InlineData("https://github.com/maxt1907/Portlotse/releases/download/", "https://example.com/")]
     [InlineData("https://github.com/maxt1907/Portlotse/releases/download/", "http://github.com/")]
     public void Without_a_trusted_installer_and_hash_only_the_page_is_left(string old, string @new)
@@ -76,6 +83,15 @@ public class GitHubReleaseSourceTests
 
         release!.Setup.Should().BeNull();
         release.Page.Should().Be("https://github.com/maxt1907/Portlotse/releases/tag/v0.1.0");
+    }
+
+    [Fact]
+    public void The_installer_is_found_by_the_end_of_its_name()
+    {
+        var release = GitHubReleaseSource.Parse(Replace("Portlotse-0.1.0-setup", "Portlotse_v0.1.0-user-setup"));
+
+        release!.Setup!.FileName.Should().Be("Portlotse_v0.1.0-user-setup-win-x64.exe");
+        release.Setup.HashLocation.ToString().Should().EndWith("/Portlotse_v0.1.0-user-setup-win-x64.exe.sha256");
     }
 
     [Theory]

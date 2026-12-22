@@ -7,7 +7,7 @@ public static class DeviceSearch
 {
     /// <summary>
     /// Whether every word of <paramref name="query"/> occurs in one of the names of the device (the user's, the reported
-    /// one, the one from Windows), its vendor or its VID:PID. An empty query matches everything.
+    /// one, the one from Windows, which contains the COM port), its vendor or its VID:PID. An empty query matches everything.
     /// </summary>
     public static bool Matches(string? query, UsbDevice device, string? alias)
     {

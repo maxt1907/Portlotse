@@ -102,6 +102,7 @@ public static class AppHost
         services.AddSingleton(sp => new UsbVendors(() => File.OpenText(AppPaths.UsbIdsFile), sp.GetRequiredService<ILogger<UsbVendors>>()));
         services.AddSingleton<DeviceDetailsResolver>();
         services.AddSingleton<DeviceStateService>();
+        services.AddSingleton<RecentDevices>();
         services.AddSingleton<DeviceActionService>();
         services.AddSingleton<DeviceMonitor>();
         services.AddSingleton<InputDeviceDetector>();
