@@ -125,7 +125,7 @@ Licensing: usbipd-win is GPL-3.0. We **do not bundle** it; we only invoke it as 
 
 - `NavigationView` on the left: **Devices**, **Auto-attach**, **Settings**; **About** at the bottom.
 - `MicaBackdrop`, custom title bar (`ExtendsContentIntoTitleBar`).
-- Device list: name, VID:PID, bus ID, state badge, action button (Attach/Detach), context menu (Bind, Unbind, Create auto-attach rule, Copy instance ID).
+- Device list: search box, name, vendor, VID:PID, bus ID, state badge, action button (Attach/Detach), context menu (Bind, Unbind, Create auto-attach rule, Copy instance ID).
 - Header section "Attached to WSL" shows what is currently attached.
 - Running action: `ProgressRing` on the device, button disabled, cancellable. Errors as `InfoBar`, never as a blocking dialog.
 - No fixed pixel font sizes, only theme resources (`BodyTextBlockStyle` etc.); layout scales with DPI and text size.
