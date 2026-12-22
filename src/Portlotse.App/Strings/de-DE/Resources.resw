@@ -972,7 +972,7 @@ Rückgängig machst du das mit „Freigabe aufheben (unbind)“ im Gerätemenü;
     <value>Das Installationsprogramm hat das Update nicht abgeschlossen: {0}</value>
   </data>
   <data name="DevicesPage_Search.PlaceholderText" xml:space="preserve">
-    <value>Name, Hersteller oder VID:PID suchen</value>
+    <value>Name, Hersteller, VID:PID, COM-Port</value>
   </data>
   <data name="DevicesPage_Search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Geräte suchen</value>

@@ -972,7 +972,7 @@ To undo it, choose “Stop sharing (unbind)” in the device menu; this restores
     <value>The installer did not finish the update: {0}</value>
   </data>
   <data name="DevicesPage_Search.PlaceholderText" xml:space="preserve">
-    <value>Search by name, vendor or VID:PID</value>
+    <value>Name, vendor, VID:PID, COM port</value>
   </data>
   <data name="DevicesPage_Search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Search devices</value>
