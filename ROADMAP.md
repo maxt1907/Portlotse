@@ -96,7 +96,7 @@ Each phase = one branch + one PR with green CI. Details in `AGENTS.md`.
 - [x] Tray menu: attached devices with "Detach", then up to 5 recently connected, plugged-in devices with "Attach" (confirmation for input devices kept), then "Open", "Pause auto-attach", "Exit"
 - [x] Installer: license page (MIT) plus notice: 100 % AI-generated, as is without warranty, not affiliated with Microsoft or usbipd-win, requires usbipd-win
 - [x] Release files `Portlotse-<version>-setup-win-x64.exe` and `Portlotse-<version>-portable-win-x64.zip` (each with `.sha256`), also for nightly; README and update checker adapted
-  - Decided: no second upload under the old name. 0.1.0 looks for `Portlotse-<version>-win-x64-setup.exe`, so it opens the release page and has to be updated by hand.
+  - Decided: no second upload under the old name. 0.1.0 and 0.2.0 look for `Portlotse-<version>-win-x64-setup.exe`, so for 0.3.0 they open the release page and have to be updated by hand once.
 - [x] Update check finds the installer by the pattern `*-setup-win-x64.exe` (and its `.sha256`), so later renames do not break "Update now"
 - [x] Device list: COM port of serial devices in the second line (vendor · VID:PID · bus ID · COM3), also searchable
 

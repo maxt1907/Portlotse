@@ -64,7 +64,7 @@ Uninstall Portlotse in the Windows settings under **Apps**. Your settings and lo
 
 When Portlotse starts with a window, it looks for a new version, at most once a day. **Update now** downloads the installer, checks its SHA256 hash, installs the update and starts Portlotse again. The portable version opens the download page instead. You can also run the installer of a new version yourself.
 
-Under **Settings** you can turn the check off or start it with **Check now**. Version 0.1.0 does not find the installer of later versions, because the file has a new name: install the next version by hand once.
+Under **Settings** you can turn the check off or start it with **Check now**. From 0.3.0 on, the installer has a new file name, which 0.1.0 and 0.2.0 do not know: install 0.3.0 by hand once.
 
 ## Privacy
 
