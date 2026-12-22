@@ -16,6 +16,8 @@ public class InputDeviceHeuristicTests
     [InlineData("Logitech USB Receiver", true)]
     [InlineData("Xbox 360 Controller for Windows", true)]
     [InlineData("Generic USB Hub", true)]
+    [InlineData("Goodix MOC Fingerprint", true)]
+    [InlineData("Synaptics Fingerabdrucksensor", true)]
     [InlineData("USB-SERIAL CH340 (COM3)", false)]
     [InlineData("Arduino Uno (COM4)", false)]
     [InlineData("STM32 STLink", false)]

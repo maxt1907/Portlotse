@@ -4,8 +4,8 @@ using Portlotse.Core.Usbipd;
 namespace Portlotse.Core.Devices;
 
 /// <summary>
-/// Guesses from the name whether attaching a device takes a keyboard, mouse, receiver, game controller or hub away
-/// from Windows. Only the fallback of <see cref="InputDeviceDetector"/>, which uses the device class.
+/// Guesses from the name whether attaching a device takes a keyboard, mouse, receiver, game controller, fingerprint
+/// reader or hub away from Windows. Only the fallback of <see cref="InputDeviceDetector"/>, which uses the device class.
 /// </summary>
 /// <remarks>
 /// The description is the localized Windows device name (for composite devices the names of all interfaces). Only
@@ -20,7 +20,7 @@ public static partial class InputDeviceHeuristic
     }
 
     [GeneratedRegex(
-        @"input device|eingabegerät|keyboard|tastatur|\bmouse\b|\bmaus\b|receiver|empfänger|game ?pad|game ?controller|joystick|xbox|\bhid\b|\bhub\b",
+        @"input device|eingabegerät|keyboard|tastatur|\bmouse\b|\bmaus\b|receiver|empfänger|game ?pad|game ?controller|joystick|xbox|fingerprint|fingerabdruck|\bhid\b|\bhub\b",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Pattern();
 }

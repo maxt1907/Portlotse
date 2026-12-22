@@ -65,6 +65,8 @@ public class DeviceActionServiceTests
             commands.Add("start WSL");
             return Task.FromException(error);
         }
+
+        public Task StartAsync(CancellationToken cancellationToken) => throw new NotSupportedException();
     }
 
     [Fact]

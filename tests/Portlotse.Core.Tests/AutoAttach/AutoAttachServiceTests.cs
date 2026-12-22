@@ -471,5 +471,7 @@ public sealed class AutoAttachServiceTests : IDisposable
 
             return Task.CompletedTask;
         }
+
+        public Task StartAsync(CancellationToken cancellationToken) => throw new NotSupportedException();
     }
 }

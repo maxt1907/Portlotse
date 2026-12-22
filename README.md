@@ -85,7 +85,9 @@ If you let Portlotse install usbipd-win, winget downloads it. GitHub's handling 
 
 Devices are shown with your own name if you gave them one, otherwise with the name they report themselves, otherwise with the one from Windows. The search box (Ctrl+F) looks for all of them, the vendor and the VID:PID, also under "Saved, not connected". Serial devices show their COM port, and you can search for it, e.g. `COM3`.
 
-Attaching an input device or hub asks for confirmation first, because Windows can no longer use it.
+If WSL is not running, **Start WSL** on the Devices page starts the default distribution. It keeps running until you exit Portlotse.
+
+Attaching an input device, a fingerprint reader or a hub asks for confirmation first, because Windows can no longer use it.
 
 "Saved, not connected" lists shared devices that are not plugged in. **Remove share** makes usbipd forget one of them. **Remove all** does this for all of them with a single administrator prompt, which names the Windows command prompt (`cmd.exe`) because it runs `usbipd unbind` once per device.
 
@@ -99,7 +101,7 @@ Closing the window keeps Portlotse running in the tray. Click the tray icon to o
 - **WSL is not running?** The rule waits for it. Portlotse only starts WSL itself if you turned that on in the settings.
 - **Attaching fails?** Portlotse tries again after 2, 5 and 15 seconds and then pauses the rule; **Retry** on the Auto-attach page resumes it.
 - **You detached the device?** It stays detached until you plug it in again.
-- **Input devices and hubs** need a confirmation when you create the rule, because Windows loses them every time.
+- **Input devices, fingerprint readers and hubs** need a confirmation when you create the rule, because Windows loses them every time.
 
 ### Command line
 
@@ -111,6 +113,7 @@ Closing the window keeps Portlotse running in the tray. Click the tray icon to o
 | `--demo` | Demo mode with sample devices, without usbipd or WSL calls |
 | `--demo --demo-status <status>` | Demo mode showing the setup page (`UsbipdMissing`, `UsbipdOutdated`, `ServiceStopped`, `WslMissing`) |
 | `--demo --demo-update` | Demo mode reporting a new version |
+| `--demo --demo-wsl-stopped` | Demo mode in which WSL is not running yet |
 | `--demo --capture <folder>` | Render the screenshots and exit |
 
 ### Files

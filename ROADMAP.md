@@ -99,6 +99,8 @@ Each phase = one branch + one PR with green CI. Details in `AGENTS.md`.
   - Decided: no second upload under the old name. 0.1.0 and 0.2.0 look for `Portlotse-<version>-win-x64-setup.exe`, so for 0.3.0 they open the release page and have to be updated by hand once.
 - [x] Update check finds the installer by the pattern `*-setup-win-x64.exe` (and its `.sha256`), so later renames do not break "Update now"
 - [x] Device list: COM port of serial devices in the second line (vendor · VID:PID · bus ID · COM3), also searchable
+- [x] Devices page: "Start WSL" if no distribution is running
+- [x] Fingerprint readers need the same confirmation as input devices
 
 ## Phase 11 – winget distribution (planned)
 - [ ] winget manifests (`PackageIdentifier` maxt1907.Portlotse, `InstallerType` inno, `Scope` user, usbipd-win as a dependency if supported)

@@ -443,7 +443,7 @@ To undo it, choose “Stop sharing (unbind)” in the device menu; this restores
     <comment>{0} = device name</comment>
   </data>
   <data name="Confirm_InputDeviceMessage" xml:space="preserve">
-    <value>This looks like an input device or a hub. Windows will lose this device until it is detached.</value>
+    <value>This looks like an input device, a fingerprint reader or a hub. Windows will lose this device until it is detached.</value>
     <comment>Dialog text</comment>
   </data>
   <data name="Confirm_Attach" xml:space="preserve">
@@ -813,7 +813,7 @@ To undo it, choose “Stop sharing (unbind)” in the device menu; this restores
     <comment>{0} = device</comment>
   </data>
   <data name="Confirm_AutoInputDeviceMessage" xml:space="preserve">
-    <value>This looks like an input device or a hub. Windows will lose it every time it is attached automatically. Make sure you can still operate your computer without it.</value>
+    <value>This looks like an input device, a fingerprint reader or a hub. Windows will lose it every time it is attached automatically. Make sure you can still operate your computer without it.</value>
     <comment>Confirmation before creating a rule</comment>
   </data>
   <data name="Confirm_AutoInputDevice" xml:space="preserve">
@@ -985,5 +985,23 @@ To undo it, choose “Stop sharing (unbind)” in the device menu; this restores
   </data>
   <data name="AboutPage_UsbIdsLink.Content" xml:space="preserve">
     <value>The USB ID Repository</value>
+  </data>
+  <data name="DevicesPage_StartWsl.Content" xml:space="preserve">
+    <value>Start WSL</value>
+  </data>
+  <data name="DevicesPage_StartWsl.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Start WSL</value>
+  </data>
+  <data name="DevicesPage_StartWsl.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Starts the default distribution. It keeps running until you exit Portlotse.</value>
+  </data>
+  <data name="DevicesPage_CancelStartWsl.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DevicesPage_CancelStartWsl.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cancel starting WSL</value>
+  </data>
+  <data name="Devices_StartWslFailedTitle" xml:space="preserve">
+    <value>Could not start WSL</value>
   </data>
 </root>
