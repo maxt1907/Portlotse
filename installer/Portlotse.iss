@@ -1,4 +1,4 @@
-; Inno Setup script. Built by .github/scripts/package.ps1, which passes AppVersion, NumericVersion, SourceFolder,
+﻿; Inno Setup script. Built by .github/scripts/package.ps1, which passes AppVersion, NumericVersion, SourceFolder,
 ; OutputFolder and OutputName.
 
 #define AppName "Portlotse"
@@ -32,6 +32,7 @@ MinVersion=10.0.17763
 CloseApplications=force
 RestartApplications=no
 
+LicenseFile=..\LICENSE
 SetupIconFile=..\assets\app-icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
@@ -49,6 +50,17 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 [CustomMessages]
 en.StartWithWindows=Start Portlotse with Windows (in the tray)
 de.StartWithWindows=Portlotse mit Windows starten (im Infobereich)
+
+en.NoticeTitle=Please note
+en.NoticeDescription=Read this before you install Portlotse.
+en.NoticeAi=Portlotse is 100 % AI-generated. It is provided as is, without warranty of any kind. Use it at your own risk.
+en.NoticeIndependent=Portlotse is an independent project. It is not affiliated with Microsoft or usbipd-win.
+en.NoticeUsbipd=Portlotse requires usbipd-win 5.0 or later. If it is missing, Portlotse offers to install it when it starts.
+de.NoticeTitle=Bitte beachten
+de.NoticeDescription=Lies das, bevor du Portlotse installierst.
+de.NoticeAi=Portlotse ist zu 100 % KI-generiert. Es wird so bereitgestellt, wie es ist, ohne jede Gewährleistung. Die Nutzung erfolgt auf eigene Gefahr.
+de.NoticeIndependent=Portlotse ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu Microsoft oder usbipd-win.
+de.NoticeUsbipd=Portlotse benötigt usbipd-win 5.0 oder neuer. Fehlt es, bietet Portlotse beim Start an, es zu installieren.
 
 [Tasks]
 ; Only for a new installation: afterwards, the setting in the app decides.
@@ -82,6 +94,16 @@ end;
 function IsRelaunchRequested: Boolean;
 begin
   Result := ExpandConstant('{param:RELAUNCH|0}') = '1';
+end;
+
+{ After the license. Silent installations (winget, the update in the app) show neither. }
+procedure InitializeWizard;
+var
+  Gap: String;
+begin
+  Gap := #13#10#13#10;
+  CreateOutputMsgPage(wpLicense, CustomMessage('NoticeTitle'), CustomMessage('NoticeDescription'),
+    CustomMessage('NoticeAi') + Gap + CustomMessage('NoticeIndependent') + Gap + CustomMessage('NoticeUsbipd'));
 end;
 
 { Ends Portlotse like "Exit" in its tray menu, so it saves its settings. }

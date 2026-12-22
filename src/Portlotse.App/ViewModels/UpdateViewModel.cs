@@ -23,6 +23,9 @@ public sealed partial class UpdateViewModel : ObservableObject, IDisposable
     private readonly ILogger<UpdateViewModel> _logger;
     private readonly CancellationTokenSource _shutdown = new();
 
+    /// <summary>The update that "Check now" has found.</summary>
+    private AppRelease? _found;
+
     /// <summary>The update that is being installed or has failed.</summary>
     private AppRelease? _release;
     private CancellationTokenSource? _download;
@@ -51,9 +54,22 @@ public sealed partial class UpdateViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial bool CheckOnStartup { get; set; }
 
-    /// <summary>Result of "Check now".</summary>
+    /// <summary>"Check now" has a result: success, information (new version) or warning (failed).</summary>
     [ObservableProperty]
-    public partial string CheckResult { get; private set; } = string.Empty;
+    public partial bool IsCheckResultOpen { get; private set; }
+
+    [ObservableProperty]
+    public partial InfoBarSeverity CheckSeverity { get; private set; }
+
+    [ObservableProperty]
+    public partial string CheckTitle { get; private set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string CheckMessage { get; private set; } = string.Empty;
+
+    /// <summary>The result is a new version, which can be installed from there.</summary>
+    [ObservableProperty]
+    public partial bool HasFoundUpdate { get; private set; }
 
     [ObservableProperty]
     public partial bool IsBarOpen { get; set; }
@@ -96,7 +112,7 @@ public sealed partial class UpdateViewModel : ObservableObject, IDisposable
             await Task.Run(_installer.DeleteDownloads);
             if (await _checker.CheckOnStartupAsync(_shutdown.Token) is { } release)
             {
-                await OfferAsync(release, isAutomatic: true);
+                await OfferAsync(release);
             }
         }
         catch (OperationCanceledException)
@@ -123,17 +139,28 @@ public sealed partial class UpdateViewModel : ObservableObject, IDisposable
     {
         try
         {
-            CheckResult = _localizer.GetString("Update_Checking");
+            // Closed in between, so screen readers read the result again even if it is the same.
+            IsCheckResultOpen = false;
             var result = await _checker.CheckAsync(_shutdown.Token);
-            CheckResult = result switch
+            _found = result.Update;
+            HasFoundUpdate = _found is not null;
+            if (result.Error is { } error)
             {
-                { Error: { } error } => _localizer.Format("Update_CheckFailed", error),
-                { Update: { } update } => _localizer.Format("Update_Available", update.Version),
-                _ => _localizer.Format("Update_UpToDate", _appInfo.Version),
-            };
-            if (result.Update is { } release)
+                ShowCheckResult(InfoBarSeverity.Warning, _localizer.GetString("Update_CheckFailed"), error);
+            }
+            else if (_found is not null)
             {
-                await OfferAsync(release, isAutomatic: false);
+                ShowCheckResult(
+                    InfoBarSeverity.Informational,
+                    _localizer.Format("Update_Available", _found.Version),
+                    _localizer.GetString(_installer.CanInstall(_found) ? "Update_InstallHint" : "Update_PortableHint"));
+            }
+            else
+            {
+                ShowCheckResult(
+                    InfoBarSeverity.Success,
+                    _localizer.GetString("Update_UpToDate"),
+                    _localizer.Format("Update_CurrentVersion", _appInfo.Version));
             }
         }
         catch (OperationCanceledException)
@@ -143,9 +170,30 @@ public sealed partial class UpdateViewModel : ObservableObject, IDisposable
         catch (Exception ex)
         {
             LogFailed(ex);
-            CheckResult = _localizer.Format("Update_CheckFailed", ex.Message);
+            ShowCheckResult(InfoBarSeverity.Warning, _localizer.GetString("Update_CheckFailed"), ex.Message);
         }
     }
+
+    /// <summary>"Update now" on the settings page.</summary>
+    [RelayCommand]
+    private async Task UpdateFoundAsync()
+    {
+        try
+        {
+            if (_found is { } release)
+            {
+                await AcceptAsync(release);
+            }
+        }
+        catch (Exception ex)
+        {
+            LogFailed(ex);
+        }
+    }
+
+    /// <summary>"What's new" on the settings page.</summary>
+    [RelayCommand]
+    private Task ShowNewsAsync() => _found is { } release ? OpenPageAsync(release) : Task.CompletedTask;
 
     [RelayCommand]
     private async Task BarActionAsync()
@@ -167,35 +215,23 @@ public sealed partial class UpdateViewModel : ObservableObject, IDisposable
         }
     }
 
-    private async Task OfferAsync(AppRelease release, bool isAutomatic)
+    private async Task OfferAsync(AppRelease release)
     {
-        if (IsUpdating)
-        {
-            return;
-        }
-
-        var canInstall = _installer.CanInstall(release);
         var answer = await _dialogs.OfferUpdateAsync(
-            release.Version.ToString(), _appInfo.Version, canInstall, canTurnOff: isAutomatic, () => _ = OpenPageAsync(release));
+            release.Version.ToString(), _appInfo.Version, _installer.CanInstall(release), () => _ = OpenPageAsync(release));
         if (answer.TurnOff)
         {
             CheckOnStartup = false;
         }
 
-        if (!answer.IsAccepted)
+        if (answer.IsAccepted)
         {
-            return;
-        }
-
-        if (canInstall)
-        {
-            await UpdateAsync(release);
-        }
-        else
-        {
-            await OpenPageAsync(release);
+            await AcceptAsync(release);
         }
     }
+
+    /// <summary>Installs the update, or opens its page if this copy cannot be updated.</summary>
+    private Task AcceptAsync(AppRelease release) => _installer.CanInstall(release) ? UpdateAsync(release) : OpenPageAsync(release);
 
     /// <summary>Downloads and starts the installer, which ends this process. Returns only if that failed.</summary>
     private async Task UpdateAsync(AppRelease release)
@@ -282,6 +318,14 @@ public sealed partial class UpdateViewModel : ObservableObject, IDisposable
 
     private void ShowFailure(string message) => ShowBar(
         InfoBarSeverity.Error, _localizer.GetString("Update_FailedTitle"), message, _localizer.GetString("Update_OpenPage"));
+
+    private void ShowCheckResult(InfoBarSeverity severity, string title, string message)
+    {
+        CheckSeverity = severity;
+        CheckTitle = title;
+        CheckMessage = message;
+        IsCheckResultOpen = true;
+    }
 
     private void ShowBar(InfoBarSeverity severity, string title, string message, string? action)
     {

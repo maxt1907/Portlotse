@@ -899,14 +899,26 @@ To undo it, choose “Stop sharing (unbind)” in the device menu; this restores
   <data name="SettingsPage_CheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Check for updates now</value>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>Checking…</value>
+  <data name="SettingsPage_Checking.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Checking for updates</value>
+  </data>
+  <data name="SettingsPage_UpdateNow.Content" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="SettingsPage_UpdateNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="SettingsPage_WhatsNew.Content" xml:space="preserve">
+    <value>What’s new</value>
+  </data>
+  <data name="SettingsPage_WhatsNew.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>What’s new</value>
   </data>
   <data name="Update_UpToDate" xml:space="preserve">
-    <value>You have the latest version ({0}).</value>
+    <value>You’re up to date</value>
   </data>
   <data name="Update_CheckFailed" xml:space="preserve">
-    <value>The check failed: {0}</value>
+    <value>The check for updates failed</value>
   </data>
   <data name="Update_Available" xml:space="preserve">
     <value>Version {0} is available</value>

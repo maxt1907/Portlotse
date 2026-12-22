@@ -14,6 +14,8 @@ namespace Portlotse.App.Services;
 /// </summary>
 public sealed partial class DialogService
 {
+    private static readonly TimeSpan LoadTimeout = TimeSpan.FromSeconds(10);
+
     private readonly ILocalizer _localizer;
     private readonly ILogger<DialogService> _logger;
     private FrameworkElement? _root;
@@ -73,9 +75,8 @@ public sealed partial class DialogService
     /// <param name="version">The new version.</param>
     /// <param name="currentVersion">The running version.</param>
     /// <param name="canInstall">Portlotse can install it; otherwise accepting opens the release page.</param>
-    /// <param name="canTurnOff">Offer to turn the automatic check off.</param>
     /// <param name="showNews">Opens the release page.</param>
-    public async Task<UpdateAnswer> OfferUpdateAsync(string version, string currentVersion, bool canInstall, bool canTurnOff, Action showNews)
+    public async Task<UpdateAnswer> OfferUpdateAsync(string version, string currentVersion, bool canInstall, Action showNews)
     {
         CheckBox? turnOff = null;
         var isAccepted = await ShowAsync(() =>
@@ -87,12 +88,9 @@ public sealed partial class DialogService
                 Text = canInstall ? _localizer.GetString("Update_InstallHint") : _localizer.GetString("Update_PortableHint"),
                 TextWrapping = TextWrapping.Wrap,
             });
-            if (canTurnOff)
-            {
-                turnOff = new CheckBox { Content = _localizer.GetString("Update_DontShowAgain") };
-                AutomationProperties.SetAutomationId(turnOff, "DontShowAgain");
-                content.Children.Add(turnOff);
-            }
+            turnOff = new CheckBox { Content = _localizer.GetString("Update_DontShowAgain") };
+            AutomationProperties.SetAutomationId(turnOff, "DontShowAgain");
+            content.Children.Add(turnOff);
 
             var dialog = new ContentDialog
             {
@@ -123,7 +121,7 @@ public sealed partial class DialogService
 
     private async Task<bool> ShowAsync(Func<ContentDialog> create)
     {
-        if (_isOpen || _root?.XamlRoot is not { } xamlRoot)
+        if (_isOpen || _root is null)
         {
             return false;
         }
@@ -131,8 +129,9 @@ public sealed partial class DialogService
         _isOpen = true;
         try
         {
+            await WaitUntilLoadedAsync(_root);
             var dialog = create();
-            dialog.XamlRoot = xamlRoot;
+            dialog.XamlRoot = _root.XamlRoot;
 
             // Dialogs live outside the themed root element.
             dialog.RequestedTheme = _root.ActualTheme;
@@ -146,6 +145,27 @@ public sealed partial class DialogService
         finally
         {
             _isOpen = false;
+        }
+    }
+
+    /// <summary>The window may just have been opened for the dialog (tray menu).</summary>
+    private static async Task WaitUntilLoadedAsync(FrameworkElement element)
+    {
+        if (element.IsLoaded)
+        {
+            return;
+        }
+
+        var loaded = new TaskCompletionSource();
+        void OnLoaded(object sender, RoutedEventArgs args) => loaded.TrySetResult();
+        element.Loaded += OnLoaded;
+        try
+        {
+            await loaded.Task.WaitAsync(LoadTimeout);
+        }
+        finally
+        {
+            element.Loaded -= OnLoaded;
         }
     }
 

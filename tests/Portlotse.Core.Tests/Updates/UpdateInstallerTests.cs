@@ -13,7 +13,7 @@ public sealed class UpdateInstallerTests : IDisposable
 {
     private const string AppFolder = @"C:\Users\Jörg Example\AppData\Local\Programs\Portlotse\";
 
-    private static readonly AppRelease Release = GitHubReleaseSource.Parse(Fixture.Read("github/release-latest.json"))!;
+    private static readonly AppRelease Release = GitHubReleaseSource.Parse(GitHubReleaseSourceTests.Latest)!;
     private static readonly SetupFile Setup = Release.Setup!;
     private static readonly byte[] Content = RandomNumberGenerator.GetBytes(300_000);
 
@@ -53,7 +53,7 @@ public sealed class UpdateInstallerTests : IDisposable
 
         var path = await Installer(Respond(HashFile(Content), () => new ByteArrayContent(Content))).DownloadAsync(Setup, progress, Token);
 
-        path.Should().Be(Path.Combine(DownloadFolder, "Portlotse-0.1.0-win-x64-setup.exe"));
+        path.Should().Be(Path.Combine(DownloadFolder, "Portlotse-0.1.0-setup-win-x64.exe"));
         (await File.ReadAllBytesAsync(path, Token)).Should().Equal(Content);
         progress.Values.Should().BeInAscendingOrder().And.OnlyHaveUniqueItems().And.EndWith(100);
     }
@@ -61,8 +61,10 @@ public sealed class UpdateInstallerTests : IDisposable
     [Fact]
     public void Reads_a_published_sha256_file()
     {
+        const string Name = "Portlotse-0.1.0-win-x64-setup.exe";
+
         // The API reports the same hash.
-        var hash = UpdateInstaller.ParseHash(Fixture.Read("github/Portlotse-0.1.0-win-x64-setup.exe.sha256"), Setup.FileName);
+        var hash = UpdateInstaller.ParseHash(Fixture.Read($"github/{Name}.sha256"), Name);
 
         Fixture.Read("github/release-latest.json").Should().Contain($"\"sha256:{Convert.ToHexStringLower(hash!)}\"");
     }
@@ -70,9 +72,9 @@ public sealed class UpdateInstallerTests : IDisposable
     [Theory]
     [InlineData("")]
     [InlineData("<html></html>")]
-    [InlineData("0000  Portlotse-0.1.0-win-x64-setup.exe")]
+    [InlineData("0000  Portlotse-0.1.0-setup-win-x64.exe")]
     [InlineData("0000000000000000000000000000000000000000000000000000000000000000  other.exe")]
-    [InlineData("000000000000000000000000000000000000000000000000000000000000000x  Portlotse-0.1.0-win-x64-setup.exe")]
+    [InlineData("000000000000000000000000000000000000000000000000000000000000000x  Portlotse-0.1.0-setup-win-x64.exe")]
     [InlineData("0000000000000000000000000000000000000000000000000000000000000000")]
     public async Task An_invalid_sha256_file_stops_before_the_download(string hashFile)
     {

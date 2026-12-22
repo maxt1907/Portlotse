@@ -39,7 +39,37 @@ function Start-App {
     $process
 }
 
+# The installer continues in a second process with the wizard.
+function Find-InWizard($type, [string] $name) {
+    $condition = [System.Windows.Automation.AndCondition]::new(
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, $type),
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::IsOffscreenProperty, $false))
+    for ($i = 0; $i -lt 100; $i++) {
+        foreach ($window in [System.Windows.Automation.AutomationElement]::RootElement.FindAll('Children', $setupWindow)) {
+            $found = $window.FindAll('Descendants', $condition) | Where-Object { $_.Current.Name -like $name } | Select-Object -First 1
+            if ($found) { return $found }
+        }
+        Start-Sleep -Milliseconds 200
+    }
+    $names = [System.Windows.Automation.AutomationElement]::RootElement.FindAll('Descendants', $condition) | ForEach-Object { $_.Current.Name }
+    throw "FAILED: '$name' is not in the wizard. There are: $($names -join ' | ')"
+}
+
 try {
+    Write-Host '--- license and notice, in German'
+    Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+    $type = [System.Windows.Automation.ControlType]
+    $setupWindow = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty, 'TWizardForm')
+    $wizard = Start-Process $Setup -ArgumentList '/LANG=de' -PassThru
+    (Find-InWizard $type::RadioButton '*akzeptiere*').GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    (Find-InWizard $type::Button 'Weiter*').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    $notice = (Find-InWizard $type::Text '*KI-generiert*').Current.Name
+    foreach ($part in '100 %', 'ohne jede Gewährleistung', 'Microsoft', 'usbipd-win 5.0') {
+        Assert ($notice.Contains($part)) "the notice contains '$part'"
+    }
+    $wizard.Kill($true)
+    $wizard.WaitForExit()
+
     Write-Host '--- install'
     Invoke-Setup $Setup '/TASKS=autostart'
     Assert (Test-Path $exe) "installed to $app"
@@ -87,5 +117,6 @@ catch {
     throw
 }
 finally {
+    if ($wizard -and -not $wizard.HasExited) { $wizard.Kill($true) }
     Get-Process Portlotse -ErrorAction SilentlyContinue | Stop-Process -Force
 }

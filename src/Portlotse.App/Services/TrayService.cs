@@ -9,12 +9,19 @@ using Portlotse.Windows.Shell;
 namespace Portlotse.App.Services;
 
 /// <summary>
-/// Tray icon with a native menu: open, attached devices (click to detach), pause auto-attach, exit. Uses no XAML, so it works without a
-/// window. Must be used on the UI thread, whose message loop also serves the icon.
+/// Tray icon with a native menu: attached devices (click to detach), recently connected ones (click to attach), open, pause
+/// auto-attach, exit. Uses no XAML, so it works without a window; only the confirmation for input devices opens it. Must be
+/// used on the UI thread, whose message loop also serves the icon.
 /// </summary>
 public sealed partial class TrayService : IDisposable
 {
+    /// <summary>So many devices are offered to attach.</summary>
+    private const int MaximumAttachable = 5;
+
     private readonly DeviceStateService _devices;
+    private readonly RecentDevices _recent;
+    private readonly InputDeviceDetector _inputDevices;
+    private readonly DialogService _dialogs;
     private readonly DeviceActionService _actions;
     private readonly DeviceMonitor _monitor;
     private readonly DeviceAliases _aliases;
@@ -30,6 +37,9 @@ public sealed partial class TrayService : IDisposable
     public TrayService(
         AppInfo appInfo,
         DeviceStateService devices,
+        RecentDevices recent,
+        InputDeviceDetector inputDevices,
+        DialogService dialogs,
         DeviceActionService actions,
         DeviceMonitor monitor,
         DeviceAliases aliases,
@@ -39,6 +49,9 @@ public sealed partial class TrayService : IDisposable
     {
         ArgumentNullException.ThrowIfNull(appInfo);
         _devices = devices;
+        _recent = recent;
+        _inputDevices = inputDevices;
+        _dialogs = dialogs;
         _actions = actions;
         _monitor = monitor;
         _aliases = aliases;
@@ -148,21 +161,30 @@ public sealed partial class TrayService : IDisposable
             menu.Items.Add(item);
         }
 
-        Add(_localizer.GetString("Tray_Open"), () => OpenRequested?.Invoke(this, EventArgs.Empty));
-        menu.Items.Add(new PopupMenuSeparator());
-
         var attached = _devices.Devices.Where(d => d.IsAttached).ToList();
-        if (attached.Count == 0)
-        {
-            Add(_localizer.GetString("Tray_NothingAttached"), click: null);
-        }
-
         foreach (var device in attached)
         {
             Add(_localizer.Format("Device_DetachName", _aliases.NameOf(device)), () => _ = DetachAsync(device));
         }
 
+        if (attached.Count == 0)
+        {
+            Add(_localizer.GetString("Tray_NothingAttached"), click: null);
+        }
+
         menu.Items.Add(new PopupMenuSeparator());
+        var attachable = _recent.GetAttachable(MaximumAttachable);
+        foreach (var device in attachable)
+        {
+            Add(_localizer.Format("Device_AttachName", _aliases.NameOf(device)), () => _ = AttachAsync(device));
+        }
+
+        if (attachable.Count > 0)
+        {
+            menu.Items.Add(new PopupMenuSeparator());
+        }
+
+        Add(_localizer.GetString("Tray_Open"), () => OpenRequested?.Invoke(this, EventArgs.Empty));
         var isPaused = _settings.Current.AutoAttachPaused;
         Add(_localizer.GetString("Tray_PauseAutoAttach"), () => _settings.Update(s => s with { AutoAttachPaused = !isPaused }), isPaused);
         menu.Items.Add(new PopupMenuSeparator());
@@ -173,15 +195,33 @@ public sealed partial class TrayService : IDisposable
         menu.Show(_icon.WindowHandle, x, y);
     }
 
+    private Task DetachAsync(UsbDevice device) =>
+        RunAsync(device, token => _actions.DetachAsync(device.InstanceId, unbind: false, token));
+
+    private Task AttachAsync(UsbDevice device) => RunAsync(device, async token =>
+    {
+        if (await _inputDevices.IsInputDeviceOrHubAsync(device, token))
+        {
+            OpenRequested?.Invoke(this, EventArgs.Empty);
+            if (!await _dialogs.ConfirmAsync(
+                "Confirm_InputDeviceTitle", "Confirm_InputDeviceMessage", "Confirm_Attach", _aliases.NameOf(device)))
+            {
+                return;
+            }
+        }
+
+        await _actions.AttachAsync(device.InstanceId, token);
+    });
+
     /// <summary>Never throws; a failure is shown as a notification.</summary>
-    private async Task DetachAsync(UsbDevice device)
+    private async Task RunAsync(UsbDevice device, Func<CancellationToken, Task> action)
     {
         try
         {
             var token = _shutdown.Token;
             try
             {
-                await _actions.DetachAsync(device.InstanceId, unbind: false, token);
+                await action(token);
             }
             finally
             {
@@ -194,7 +234,7 @@ public sealed partial class TrayService : IDisposable
         }
         catch (Exception ex)
         {
-            LogDetachFailed(ex, device.InstanceId);
+            LogActionFailed(ex, device.InstanceId);
             Notify(
                 _localizer.Format("Devices_ActionFailedTitle", _aliases.NameOf(device)),
                 ex is UsbipdException usbipd ? _localizer.Describe(usbipd.Error) : ex.Message,
@@ -224,6 +264,6 @@ public sealed partial class TrayService : IDisposable
     [LoggerMessage(Level = LogLevel.Error, Message = "Handling a tray icon event failed")]
     private partial void LogEventFailed(Exception exception);
 
-    [LoggerMessage(Level = LogLevel.Error, Message = "Detaching {InstanceId} from the tray menu failed")]
-    private partial void LogDetachFailed(Exception exception, string instanceId);
+    [LoggerMessage(Level = LogLevel.Error, Message = "The tray menu action for {InstanceId} failed")]
+    private partial void LogActionFailed(Exception exception, string instanceId);
 }

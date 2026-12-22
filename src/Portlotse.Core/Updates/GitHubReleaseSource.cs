@@ -1,11 +1,12 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 
 namespace Portlotse.Core.Updates;
 
 /// <summary><see cref="IReleaseSource"/> based on the GitHub API, without signing in.</summary>
-public sealed class GitHubReleaseSource(HttpClient client) : IReleaseSource
+public sealed partial class GitHubReleaseSource(HttpClient client) : IReleaseSource
 {
     /// <summary>
     /// GitHub leaves out drafts and pre-releases here. No <c>X-GitHub-Api-Version</c> is sent: GitHub rejects versions it
@@ -74,15 +75,33 @@ public sealed class GitHubReleaseSource(HttpClient client) : IReleaseSource
             return null;
         }
 
-        var name = $"Portlotse-{version}-win-x64-setup.exe";
-        var setup = Asset(name) is { } location && Asset(name + ".sha256") is { } hashLocation
-            ? new SetupFile(name, location, hashLocation)
-            : null;
-        return new AppRelease(version, page, setup);
-
-        Uri? Asset(string assetName) =>
-            TrustedUri(release!.Assets?.FirstOrDefault(a => string.Equals(a?.Name, assetName, StringComparison.Ordinal))?.BrowserDownloadUrl);
+        return new AppRelease(version, page, FindSetup(release!.Assets ?? []));
     }
+
+    /// <summary>
+    /// The first installer that comes with a SHA256 file. Found by the end of its name, so installed versions still find it
+    /// if the rest changes.
+    /// </summary>
+    private static SetupFile? FindSetup(IReadOnlyList<GitHubAsset?> assets)
+    {
+        foreach (var asset in assets)
+        {
+            if (asset?.Name is { } name
+                && SetupName().IsMatch(name)
+                && TrustedUri(asset.BrowserDownloadUrl) is { } location
+                && assets.FirstOrDefault(a => a?.Name == name + ".sha256") is { } hash
+                && TrustedUri(hash.BrowserDownloadUrl) is { } hashLocation)
+            {
+                return new SetupFile(name, location, hashLocation);
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary><c>*-setup-win-x64.exe</c>. The file is saved under this name, so it must not contain a path.</summary>
+    [GeneratedRegex(@"\A[A-Za-z0-9._+-]+-setup-win-x64\.exe\z", RegexOptions.CultureInvariant)]
+    private static partial Regex SetupName();
 
     /// <summary>These addresses are opened in the browser or run as a program.</summary>
     private static Uri? TrustedUri(string? text) =>

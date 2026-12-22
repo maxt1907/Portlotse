@@ -47,8 +47,8 @@ If usbipd-win is missing, Portlotse offers to install it when it starts.
 
 | | |
 |---|---|
-| **Installer** (recommended) | Download `Portlotse-<version>-win-x64-setup.exe` from [Releases](../../releases/latest) and run it. It installs for your account only, into `%LOCALAPPDATA%\Programs\Portlotse`, and needs no administrator rights. Updates keep your settings. |
-| **Portable** | Download `Portlotse-<version>-win-x64.zip` from [Releases](../../releases/latest), extract it and run `Portlotse.exe`. |
+| **Installer** (recommended) | Download `Portlotse-<version>-setup-win-x64.exe` from [Releases](../../releases/latest) and run it. It installs for your account only, into `%LOCALAPPDATA%\Programs\Portlotse`, and needs no administrator rights. Updates keep your settings. |
+| **Portable** | Download `Portlotse-<version>-portable-win-x64.zip` from [Releases](../../releases/latest), extract it and run `Portlotse.exe`. |
 | **winget** | Planned. |
 | **Nightly** | The [nightly pre-release](../../releases/tag/nightly) is built from every change. It is **untested**. |
 
@@ -64,7 +64,7 @@ Uninstall Portlotse in the Windows settings under **Apps**. Your settings and lo
 
 When Portlotse starts with a window, it looks for a new version, at most once a day. **Update now** downloads the installer, checks its SHA256 hash, installs the update and starts Portlotse again. The portable version opens the download page instead. You can also run the installer of a new version yourself.
 
-Under **Settings** you can turn the check off or start it with **Check now**.
+Under **Settings** you can turn the check off or start it with **Check now**. Version 0.1.0 does not find the installer of later versions, because the file has a new name: install the next version by hand once.
 
 ## Privacy
 
@@ -83,13 +83,13 @@ If you let Portlotse install usbipd-win, winget downloads it. GitHub's handling 
 - force share (`bind --force`), which takes the device away from Windows until you unbind it
 - rename, auto-attach this device, copy the instance ID
 
-Devices are shown with your own name if you gave them one, otherwise with the name they report themselves, otherwise with the one from Windows. The search box (Ctrl+F) looks for all of them, the vendor and the VID:PID, also under "Saved, not connected". So you can still find a serial adapter by its Windows name, e.g. `COM3`.
+Devices are shown with your own name if you gave them one, otherwise with the name they report themselves, otherwise with the one from Windows. The search box (Ctrl+F) looks for all of them, the vendor and the VID:PID, also under "Saved, not connected". Serial devices show their COM port, and you can search for it, e.g. `COM3`.
 
 Attaching an input device or hub asks for confirmation first, because Windows can no longer use it.
 
 "Saved, not connected" lists shared devices that are not plugged in. **Remove share** makes usbipd forget one of them. **Remove all** does this for all of them with a single administrator prompt, which names the Windows command prompt (`cmd.exe`) because it runs `usbipd unbind` once per device.
 
-Closing the window keeps Portlotse running in the tray. Click the tray icon to open the window again; its menu (right click) lists the attached devices, detaches them with one click, pauses auto-attach, and exits Portlotse. You can turn this off under **Settings**, where you also find the language, the theme, starting with Windows, the refresh interval, notifications, the update check, and an option to start WSL when attaching a device.
+Closing the window keeps Portlotse running in the tray. Click the tray icon to open the window again; its menu (right click) detaches the attached devices and attaches one of the five most recently connected ones with one click, pauses auto-attach, and exits Portlotse. You can turn this off under **Settings**, where you also find the language, the theme, starting with Windows, the refresh interval, notifications, the update check, and an option to start WSL when attaching a device.
 
 ### Auto-attach
 

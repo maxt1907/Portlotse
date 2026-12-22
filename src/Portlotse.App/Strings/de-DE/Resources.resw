@@ -899,14 +899,26 @@ Rückgängig machst du das mit „Freigabe aufheben (unbind)“ im Gerätemenü;
   <data name="SettingsPage_CheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Jetzt nach Updates suchen</value>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>Suche läuft …</value>
+  <data name="SettingsPage_Checking.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Suche nach Updates läuft</value>
+  </data>
+  <data name="SettingsPage_UpdateNow.Content" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="SettingsPage_UpdateNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="SettingsPage_WhatsNew.Content" xml:space="preserve">
+    <value>Neuerungen</value>
+  </data>
+  <data name="SettingsPage_WhatsNew.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Neuerungen</value>
   </data>
   <data name="Update_UpToDate" xml:space="preserve">
-    <value>Du hast die neueste Version ({0}).</value>
+    <value>Du bist auf dem neuesten Stand</value>
   </data>
   <data name="Update_CheckFailed" xml:space="preserve">
-    <value>Die Suche ist fehlgeschlagen: {0}</value>
+    <value>Die Suche nach Updates ist fehlgeschlagen</value>
   </data>
   <data name="Update_Available" xml:space="preserve">
     <value>Version {0} ist verfügbar</value>

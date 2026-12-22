@@ -126,7 +126,7 @@ try {
 
     Write-Host '--- demo: search'
     $null = Find-Element (Get-Window $app) $byName 'Arduino Uno'
-    $null = Find-Element (Get-Window $app) $byName ('Arduino SA · 2341:0043 · Bus ID 1-2')
+    $null = Find-Element (Get-Window $app) $byName 'Arduino SA · 2341:0043 · Bus ID 1-2 · COM4'
     $box = (Find-Element (Get-Window $app) $byId 'DeviceSearch').FindFirst('Descendants',
         [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit))
     (Find-Element (Get-Window $app) $byName 'Refresh device list').SetFocus()
@@ -178,6 +178,8 @@ try {
     $window = Get-Window $app
     (Find-Element $window $byName 'Settings').GetCurrentPattern($select).Select()
     $language = Find-Element $window $byId 'Language'
+    (Find-Element $window $byId 'CheckNow').GetCurrentPattern($invoke).Invoke()
+    $null = Find-Element $window $byName "You’re up to date"
     Start-Sleep -Seconds 1
     Save-Screenshot 'settings-en'
     $language.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
@@ -260,15 +262,14 @@ try {
     (Find-InApp $app $byId 'CloseButton').GetCurrentPattern($invoke).Invoke()
     Wait-Until { (Get-Content $demoSettings -Raw | ConvertFrom-Json).checkForUpdates -eq $false } '"Don''t show again" turns the check off'
     (Find-InApp $app $byName 'Einstellungen').GetCurrentPattern($select).Select()
-    $checkNow = Find-InApp $app $byId 'CheckNow'
+    (Find-InApp $app $byId 'CheckNow').GetCurrentPattern($invoke).Invoke()
+    $null = Find-InApp $app $byName 'Version 99.0.0 ist verfügbar'
+    $updateNow = Find-InApp $app $byId 'UpdateNow'
     # Scrolls to it.
-    $checkNow.SetFocus()
-    $checkNow.GetCurrentPattern($invoke).Invoke()
-    $null = Find-InApp $app $byName 'Jetzt aktualisieren'
-    Assert ((Find-InApp $app $byId 'CheckResult').Current.Name -eq 'Version 99.0.0 ist verfügbar') 'the result is shown in the settings'
-    (Find-InApp $app $byId 'CloseButton').GetCurrentPattern($invoke).Invoke()
+    $updateNow.SetFocus()
     Start-Sleep -Seconds 1
     Save-Screenshot 'settings-updates'
+    Assert-InWindow $app $updateNow '"Update now" is visible in the settings'
     (Find-InApp $app $byName 'Info').GetCurrentPattern($select).Select()
     $notice = Find-InApp $app $byName '100 % KI-generiert'
     Start-Sleep -Seconds 1
