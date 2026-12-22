@@ -265,11 +265,9 @@ try {
     (Find-InApp $app $byId 'CheckNow').GetCurrentPattern($invoke).Invoke()
     $null = Find-InApp $app $byName 'Version 99.0.0 ist verfügbar'
     $updateNow = Find-InApp $app $byId 'UpdateNow'
-    # Scrolls to it.
-    $updateNow.SetFocus()
     Start-Sleep -Seconds 1
     Save-Screenshot 'settings-updates'
-    Assert-InWindow $app $updateNow '"Update now" is visible in the settings'
+    Assert-InWindow $app $updateNow '"Update now" is visible in the settings without scrolling'
     (Find-InApp $app $byName 'Info').GetCurrentPattern($select).Select()
     $notice = Find-InApp $app $byName '100 % KI-generiert'
     Start-Sleep -Seconds 1

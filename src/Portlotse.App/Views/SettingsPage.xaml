@@ -65,6 +65,7 @@
             </StackPanel>
             <InfoBar
                 AutomationProperties.AutomationId="CheckResult"
+                SizeChanged="OnCheckResultSizeChanged"
                 IsClosable="False"
                 IsOpen="{x:Bind Updates.IsCheckResultOpen, Mode=OneWay}"
                 Message="{x:Bind Updates.CheckMessage, Mode=OneWay}"
