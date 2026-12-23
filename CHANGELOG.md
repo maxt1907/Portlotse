@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/maxt1907/Portlotse/compare/v0.2.0...v0.3.0) (2026-12-23)
+
+
+### Added
+
+* attach from the tray menu, clearer update check, COM ports in the device list ([#6](https://github.com/maxt1907/Portlotse/issues/6)) ([064836d](https://github.com/maxt1907/Portlotse/commit/064836da57c0476be9ae0f6cb177c11487320ad0))
+* start WSL from the Devices page, confirmation for fingerprint readers ([#8](https://github.com/maxt1907/Portlotse/issues/8)) ([b5b2117](https://github.com/maxt1907/Portlotse/commit/b5b211756c66b5a689e22b1a41305c480e66f060))
+
 ## [0.2.0](https://github.com/maxt1907/Portlotse/compare/v0.1.0...v0.2.0) (2026-12-22)
 
 
