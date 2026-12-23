@@ -116,7 +116,7 @@ Licensing: usbipd-win is GPL-3.0. We **do not bundle** it; we only invoke it as 
 - When a device matching a rule appears/changes: if not shared → bind (one UAC prompt, persistent afterwards) → attach.
 - Per-device backoff on failure (2 s, 5 s, 15 s, then pause and show a notice; "Retry" on the page). A declined UAC prompt pauses right away. No endless loops.
 - A device detached in Portlotse stays detached until it is plugged in again. One lost for another reason is attached again, but that never starts WSL.
-- Input devices and hubs are only attached after the user confirmed it when creating the rule (`AllowInputDevice`).
+- Input devices (including fingerprint readers, class `Biometric`) and hubs are only attached after the user confirmed it when creating the rule (`AllowInputDevice`).
 - Notifications: `AppNotificationManager` (no manifest or extra package needed when unpackaged and self-contained; not available elevated), otherwise the tray icon. The demo always uses the tray icon.
 - If no WSL distro is running: show "Waiting for WSL"; optionally start the default distro (setting, off by default).
 - Tray menu: attached devices (detach), up to 5 devices that can be attached, the most recently plugged in first (`RecentDevices`), open, pause auto-attach, exit. The confirmation for input devices opens the window.
@@ -127,7 +127,7 @@ Licensing: usbipd-win is GPL-3.0. We **do not bundle** it; we only invoke it as 
 - `NavigationView` on the left: **Devices**, **Auto-attach**, **Settings**; **About** at the bottom.
 - `MicaBackdrop`, custom title bar (`ExtendsContentIntoTitleBar`).
 - Device list: search box, name, vendor, VID:PID, bus ID, COM port, state badge, action button (Attach/Detach), context menu (Bind, Unbind, Create auto-attach rule, Copy instance ID).
-- Header section "Attached to WSL" shows what is currently attached.
+- Header section "Attached to WSL" shows what is currently attached, and "Start WSL" if no distribution is running (`IWslStarter`).
 - Running action: `ProgressRing` on the device, button disabled, cancellable. Errors as `InfoBar`, never as a blocking dialog.
 - No fixed pixel font sizes, only theme resources (`BodyTextBlockStyle` etc.); layout scales with DPI and text size.
 - Keyboard and screen reader support: `AutomationProperties.Name` on all buttons.

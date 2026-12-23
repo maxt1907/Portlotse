@@ -69,7 +69,9 @@ public static class AppHost
             services.AddSingleton<IPrerequisiteChecker, DemoPrerequisiteChecker>();
             services.AddSingleton<IServiceController, DemoServiceController>();
             services.AddSingleton<IWingetInstaller, DemoWingetInstaller>();
-            services.AddSingleton<IWslStatusService, DemoWslStatusService>();
+            services.AddSingleton(new DemoWsl(options.DemoWslStopped));
+            services.AddSingleton<IWslStatusService>(sp => sp.GetRequiredService<DemoWsl>());
+            services.AddSingleton<IWslStarter>(sp => sp.GetRequiredService<DemoWsl>());
             services.AddSingleton<IDeviceChangeSource, NullDeviceChangeSource>();
             services.AddSingleton<IDeviceClassProvider, NullDeviceClassProvider>();
             services.AddSingleton<IReportedNameProvider, DemoReportedNameProvider>();

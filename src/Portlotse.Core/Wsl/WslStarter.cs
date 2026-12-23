@@ -7,7 +7,7 @@ using Portlotse.Core.Usbipd;
 
 namespace Portlotse.Core.Wsl;
 
-/// <summary>Starts WSL before a device is attached.</summary>
+/// <summary>Starts WSL before a device is attached, or because the user asked for it.</summary>
 public interface IWslStarter
 {
     /// <summary>
@@ -15,6 +15,13 @@ public interface IWslStarter
     /// </summary>
     /// <exception cref="UsbipdException">The distribution did not start.</exception>
     Task EnsureRunningAsync(CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Starts the default distribution, whatever the setting is. Does nothing if a WSL 2 distribution is running or none
+    /// is installed.
+    /// </summary>
+    /// <exception cref="UsbipdException">The distribution did not start.</exception>
+    Task StartAsync(CancellationToken cancellationToken);
 }
 
 /// <summary>
@@ -57,13 +64,12 @@ public sealed partial class WslStarter : IWslStarter, IDisposable
     public TimeSpan PollInterval { get; init; } = TimeSpan.FromSeconds(1);
 
     /// <inheritdoc />
-    public async Task EnsureRunningAsync(CancellationToken cancellationToken)
-    {
-        if (!_settings.Current.StartWslAutomatically)
-        {
-            return;
-        }
+    public Task EnsureRunningAsync(CancellationToken cancellationToken) =>
+        _settings.Current.StartWslAutomatically ? StartAsync(cancellationToken) : Task.CompletedTask;
 
+    /// <inheritdoc />
+    public async Task StartAsync(CancellationToken cancellationToken)
+    {
         await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {

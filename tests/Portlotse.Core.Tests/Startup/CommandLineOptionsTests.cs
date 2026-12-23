@@ -36,6 +36,13 @@ public class CommandLineOptionsTests
     }
 
     [Fact]
+    public void Wsl_runs_in_the_demo_by_default()
+    {
+        CommandLineOptions.Parse(["--demo"]).DemoWslStopped.Should().BeFalse();
+        CommandLineOptions.Parse(["--demo", "--demo-wsl-stopped"]).DemoWslStopped.Should().BeTrue();
+    }
+
+    [Fact]
     public void Demo_update_is_off_by_default()
     {
         CommandLineOptions.Parse(["--demo"]).DemoUpdate.Should().BeFalse();

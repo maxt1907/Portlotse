@@ -18,4 +18,7 @@ public sealed record WslStatus(
 
     /// <summary>At least one WSL 2 distribution is running.</summary>
     public bool IsDistributionRunning => RunningDistributions.Count > 0;
+
+    /// <summary>A distribution is installed, but no WSL 2 distribution is running.</summary>
+    public bool CanStart => IsInstalled && IsDistributionInstalled && !IsDistributionRunning;
 }

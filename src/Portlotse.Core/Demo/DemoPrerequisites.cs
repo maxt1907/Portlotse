@@ -51,7 +51,7 @@ public sealed class DemoPrerequisiteChecker(DemoPrerequisiteState state) : IPrer
                 PrerequisiteStatus.ServiceStopped => ServiceState.Stopped,
                 _ => ServiceState.Running,
             },
-            Wsl = status == PrerequisiteStatus.WslMissing ? WslStatus.NotInstalled : DemoWslStatusService.Running,
+            Wsl = status == PrerequisiteStatus.WslMissing ? WslStatus.NotInstalled : DemoWsl.Running,
             WingetAvailable = true,
         };
     }
@@ -101,11 +101,26 @@ public sealed class DemoWingetInstaller(DemoPrerequisiteState state) : IWingetIn
     }
 }
 
-/// <summary><see cref="IWslStatusService"/> for demo mode: two running distributions.</summary>
-public sealed class DemoWslStatusService : IWslStatusService
+/// <summary>
+/// WSL in demo mode: two running distributions, or none until the user starts one (<c>--demo-wsl-stopped</c>).
+/// </summary>
+public sealed class DemoWsl(bool isStopped) : IWslStatusService, IWslStarter
 {
+    private volatile bool _isStopped = isStopped;
+
     internal static WslStatus Running { get; } = new(true, ["Ubuntu", "Debian"], ["Ubuntu", "Debian"]);
 
     /// <inheritdoc />
-    public Task<WslStatus> GetStatusAsync(CancellationToken cancellationToken) => Task.FromResult(Running);
+    public Task<WslStatus> GetStatusAsync(CancellationToken cancellationToken) =>
+        Task.FromResult(_isStopped ? Running with { RunningDistributions = [] } : Running);
+
+    /// <inheritdoc />
+    public Task EnsureRunningAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+
+    /// <inheritdoc />
+    public async Task StartAsync(CancellationToken cancellationToken)
+    {
+        await Task.Delay(TimeSpan.FromSeconds(1.5), cancellationToken).ConfigureAwait(false);
+        _isStopped = false;
+    }
 }

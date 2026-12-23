@@ -25,6 +25,7 @@ public class InputDeviceDetectorTests
     [InlineData("hidclass", "", true)]
     [InlineData("USB Mouse", "", true)]
     [InlineData("XnaComposite", "", true)]
+    [InlineData("Biometric", @"USB\Class_FF", true)]
     [InlineData("USB", @"USB\Class_09&SubClass_00&Prot_01 USB\Class_09", true)]
     [InlineData("USB", @"USB\Class_03&SubClass_01&Prot_02", true)]
     [InlineData("Ports", @"USB\Class_02&SubClass_02&Prot_01", false)]

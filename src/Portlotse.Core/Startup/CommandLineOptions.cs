@@ -36,6 +36,9 @@ public sealed record CommandLineOptions
     /// <summary><c>--demo-update</c>: in demo mode, report a new version.</summary>
     public bool DemoUpdate { get; init; }
 
+    /// <summary><c>--demo-wsl-stopped</c>: in demo mode, no WSL distribution is running at first.</summary>
+    public bool DemoWslStopped { get; init; }
+
     /// <summary><c>--verbose</c>: log at debug level.</summary>
     public bool Verbose { get; init; }
 
@@ -55,6 +58,7 @@ public sealed record CommandLineOptions
         var verbose = false;
         var exit = false;
         var demoUpdate = false;
+        var demoWslStopped = false;
         string? capture = null;
         AppLanguage? captureLanguage = null;
         var demoStatus = PrerequisiteStatus.Ok;
@@ -85,6 +89,9 @@ public sealed record CommandLineOptions
                     break;
                 case "--DEMO-UPDATE":
                     demoUpdate = true;
+                    break;
+                case "--DEMO-WSL-STOPPED":
+                    demoWslStopped = true;
                     break;
                 case "--CAPTURE":
                     if (TryValue(args, ref i, out var folder))
@@ -145,6 +152,7 @@ public sealed record CommandLineOptions
             Exit = exit,
             DemoStatus = demoStatus,
             DemoUpdate = demoUpdate,
+            DemoWslStopped = demoWslStopped,
             Unknown = unknown,
             Errors = errors,
         };

@@ -443,7 +443,7 @@ Rückgängig machst du das mit „Freigabe aufheben (unbind)“ im Gerätemenü;
     <comment>{0} = device name</comment>
   </data>
   <data name="Confirm_InputDeviceMessage" xml:space="preserve">
-    <value>Das sieht nach einem Eingabegerät oder Hub aus. Windows verliert dieses Gerät, bis es wieder getrennt wird.</value>
+    <value>Das sieht nach einem Eingabegerät, Fingerabdruckleser oder Hub aus. Windows verliert dieses Gerät, bis es wieder getrennt wird.</value>
     <comment>Dialog text</comment>
   </data>
   <data name="Confirm_Attach" xml:space="preserve">
@@ -813,7 +813,7 @@ Rückgängig machst du das mit „Freigabe aufheben (unbind)“ im Gerätemenü;
     <comment>{0} = device</comment>
   </data>
   <data name="Confirm_AutoInputDeviceMessage" xml:space="preserve">
-    <value>Das sieht nach einem Eingabegerät oder Hub aus. Windows verliert es jedes Mal, wenn es automatisch verbunden wird. Stelle sicher, dass du den Computer auch ohne dieses Gerät bedienen kannst.</value>
+    <value>Das sieht nach einem Eingabegerät, Fingerabdruckleser oder Hub aus. Windows verliert es jedes Mal, wenn es automatisch verbunden wird. Stelle sicher, dass du den Computer auch ohne dieses Gerät bedienen kannst.</value>
     <comment>Confirmation before creating a rule</comment>
   </data>
   <data name="Confirm_AutoInputDevice" xml:space="preserve">
@@ -985,5 +985,23 @@ Rückgängig machst du das mit „Freigabe aufheben (unbind)“ im Gerätemenü;
   </data>
   <data name="AboutPage_UsbIdsLink.Content" xml:space="preserve">
     <value>The USB ID Repository</value>
+  </data>
+  <data name="DevicesPage_StartWsl.Content" xml:space="preserve">
+    <value>WSL starten</value>
+  </data>
+  <data name="DevicesPage_StartWsl.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>WSL starten</value>
+  </data>
+  <data name="DevicesPage_StartWsl.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Startet die Standarddistribution. Sie läuft weiter, bis du Portlotse beendest.</value>
+  </data>
+  <data name="DevicesPage_CancelStartWsl.Content" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="DevicesPage_CancelStartWsl.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Start von WSL abbrechen</value>
+  </data>
+  <data name="Devices_StartWslFailedTitle" xml:space="preserve">
+    <value>WSL konnte nicht gestartet werden</value>
   </data>
 </root>

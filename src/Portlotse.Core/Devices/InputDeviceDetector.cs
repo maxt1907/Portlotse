@@ -5,15 +5,16 @@ using Portlotse.Core.Usbipd;
 namespace Portlotse.Core.Devices;
 
 /// <summary>
-/// Decides whether attaching a device takes an input device (keyboard, mouse, receiver, game controller, …) or a hub
-/// away from Windows. Uses the device class; <see cref="InputDeviceHeuristic"/> only if the class is unknown.
+/// Decides whether attaching a device takes an input device (keyboard, mouse, receiver, game controller, fingerprint
+/// reader, …) or a hub away from Windows. Uses the device class; <see cref="InputDeviceHeuristic"/> only if the class is unknown.
 /// </summary>
 public sealed partial class InputDeviceDetector
 {
-    // XnaComposite and XboxComposite: Xbox controllers and their wireless adapters.
+    // XnaComposite and XboxComposite: Xbox controllers and their wireless adapters. Biometric: fingerprint readers and
+    // cameras for Windows Hello.
     private static readonly HashSet<string> InputClasses = new(StringComparer.OrdinalIgnoreCase)
     {
-        "HIDClass", "Keyboard", "Mouse", "XnaComposite", "XboxComposite",
+        "HIDClass", "Keyboard", "Mouse", "XnaComposite", "XboxComposite", "Biometric",
     };
 
     private readonly IDeviceClassProvider _classes;

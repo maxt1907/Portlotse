@@ -28,6 +28,7 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     private readonly DeviceAliases _aliases;
     private readonly SettingsService _settings;
     private readonly WslStatusMonitor _wsl;
+    private readonly IWslStarter _wslStarter;
     private readonly PrerequisiteMonitor _prerequisites;
     private readonly UsbipdServiceStarter _serviceStarter;
     private readonly ILocalizer _localizer;
@@ -56,6 +57,7 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
         DialogService dialogs,
         RuleEditor rules,
         WslStatusMonitor wsl,
+        IWslStarter wslStarter,
         PrerequisiteMonitor prerequisites,
         UsbipdServiceStarter serviceStarter,
         ILocalizer localizer,
@@ -71,6 +73,7 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
         Dialogs = dialogs;
         Rules = rules;
         _wsl = wsl;
+        _wslStarter = wslStarter;
         _prerequisites = prerequisites;
         _serviceStarter = serviceStarter;
         _wasReady = prerequisites.IsReady;
@@ -137,6 +140,17 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     /// <summary>Whether attaching is possible right now ("Waiting for WSL").</summary>
     [ObservableProperty]
     public partial string WslStatusText { get; private set; } = string.Empty;
+
+    /// <summary>No WSL 2 distribution is running, but one could be started.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowStartWsl))]
+    public partial bool CanStartWsl { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowStartWsl))]
+    public partial bool IsStartingWsl { get; private set; }
+
+    public bool ShowStartWsl => CanStartWsl && !IsStartingWsl;
 
     [ObservableProperty]
     public partial bool IsEmpty { get; private set; }
@@ -361,6 +375,41 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
         await _prerequisites.CheckAsync();
     }
 
+    /// <summary>Starts the default distribution. The generated cancel command stops waiting and ends it again.</summary>
+    [RelayCommand(IncludeCancelCommand = true)]
+    private async Task StartWslAsync(CancellationToken cancellationToken)
+    {
+        IsStartingWsl = true;
+        try
+        {
+            await _wslStarter.StartAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            // Canceled by the user.
+        }
+        catch (Exception ex)
+        {
+            LogStartWslFailed(ex);
+            ShowError(_localizer.GetString("Devices_StartWslFailedTitle"), Describe(ex), isReadError: false);
+        }
+
+        try
+        {
+            // Not only at the next poll.
+            await _wsl.RefreshAsync(_shutdown.Token);
+            UpdateWslStatus();
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or ObjectDisposedException)
+        {
+            // The app ends.
+        }
+        finally
+        {
+            IsStartingWsl = false;
+        }
+    }
+
     private void OnPrerequisitesChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName != nameof(PrerequisiteMonitor.IsReady))
@@ -456,12 +505,18 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
 
     private void OnWslStatusChanged(object? sender, EventArgs e) => _dispatcher.TryEnqueue(UpdateWslStatus);
 
-    private void UpdateWslStatus() => WslStatusText = _wsl.Status switch
+    private void UpdateWslStatus()
+    {
+        CanStartWsl = _wsl.Status is { CanStart: true };
+        WslStatusText = Describe(_wsl.Status);
+    }
+
+    private string Describe(WslStatus? status) => status switch
     {
         null => string.Empty,
         { IsInstalled: false } => _localizer.GetString("Wsl_NotAvailable"),
         { RunningDistributions: [var single] } => _localizer.Format("Wsl_Running", single),
-        { IsDistributionRunning: true } status => _localizer.Format("Wsl_RunningSeveral", string.Join(", ", status.RunningDistributions)),
+        { IsDistributionRunning: true } => _localizer.Format("Wsl_RunningSeveral", string.Join(", ", status.RunningDistributions)),
         { IsDistributionInstalled: false } => _localizer.GetString("Wsl_NoDistribution"),
         _ => _localizer.GetString("Wsl_Waiting"),
     };
@@ -538,6 +593,9 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Determining the kind of {InstanceId} failed")]
     private partial void LogClassificationFailed(Exception exception, string instanceId);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Starting WSL failed")]
+    private partial void LogStartWslFailed(Exception exception);
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Device action failed")]
     private partial void LogActionFailed(Exception exception);

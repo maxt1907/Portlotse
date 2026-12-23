@@ -69,6 +69,19 @@ public sealed class WslStarterTests : IDisposable
     }
 
     [Fact]
+    public async Task The_user_can_start_it_even_if_disabled()
+    {
+        _settings.Update(s => s with { StartWslAutomatically = false });
+        _processes.Started = () => _status = Running;
+        using var starter = Create();
+
+        await starter.StartAsync(Ct);
+
+        _processes.Calls.Should().ContainSingle();
+        _processes.Last!.IsDisposed.Should().BeFalse();
+    }
+
+    [Fact]
     public async Task Does_nothing_without_a_distribution()
     {
         _status = new WslStatus(true, [], []);

@@ -276,6 +276,23 @@ try {
     [void]$app.CloseMainWindow()
     Assert ($app.WaitForExit(20000)) 'app exits with the window'
 
+    Write-Host '--- demo: start WSL (in German)'
+    $app = Start-Process $exe -ArgumentList '--demo', '--demo-wsl-stopped' -PassThru
+    $null = $app.Handle
+    Wait-Window $app
+    $startWsl = Find-InApp $app $byId 'StartWsl'
+    Start-Sleep -Seconds 1
+    Save-Screenshot 'wsl-stopped'
+    Assert-InWindow $app $startWsl '"Start WSL" is visible'
+    $startWsl.GetCurrentPattern($invoke).Invoke()
+    $null = Find-InApp $app $byName 'WSL läuft: Ubuntu, Debian – verbundene Geräte sind in allen verfügbar'
+    Wait-Until {
+        $null -eq [System.Windows.Automation.AutomationElement]::FromHandle((Get-Window $app)).FindFirst(
+            'Descendants', [System.Windows.Automation.PropertyCondition]::new($byId, 'StartWsl'))
+    } '"Start WSL" is hidden while WSL is running'
+    [void]$app.CloseMainWindow()
+    Assert ($app.WaitForExit(20000)) 'app exits with the window'
+
     Write-Host '--- without usbipd: setup page'
     $app = Start-Process $exe -ArgumentList '--verbose' -PassThru
     $null = $app.Handle
