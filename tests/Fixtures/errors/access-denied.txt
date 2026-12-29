@@ -1,0 +1,1 @@
+usbipd: error: Access denied; this operation requires administrator privileges.

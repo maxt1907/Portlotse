@@ -1,0 +1,58 @@
+{
+  "Devices": [
+    {
+      "BusId": "IncompatibleHub",
+      "ClientIPAddress": null,
+      "Description": "USB Input Device",
+      "InstanceId": "USB\\VID_046D&PID_C52B\\6&FAKE0000&0&1",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "1-3",
+      "ClientIPAddress": null,
+      "Description": "STM32 STLink",
+      "InstanceId": "USB\\VID_0483&PID_3748\\FAKESERIAL0001",
+      "IsForced": false,
+      "PersistedGuid": "00000000-0000-4000-8000-000000000001",
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "1-5",
+      "ClientIPAddress": null,
+      "Description": "Realtek USB 2.0 Card Reader",
+      "InstanceId": "USB\\VID_0BDA&PID_0129\\FAKESERIAL0003",
+      "IsForced": true,
+      "PersistedGuid": "00000000-0000-4000-8000-000000000003",
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "1-2",
+      "ClientIPAddress": null,
+      "Description": "USB-Eingabegerät, Microsoft Usbccid-Smartcardleser (WUDF)",
+      "InstanceId": "USB\\VID_1050&PID_0407\\5&FAKE0000&0&2",
+      "IsForced": false,
+      "PersistedGuid": null,
+      "StubInstanceId": null
+    },
+    {
+      "BusId": "1-4",
+      "ClientIPAddress": "172.20.0.2",
+      "Description": "USB-SERIAL CH340 (COM3)",
+      "InstanceId": "USB\\VID_1A86&PID_7523\\5&FAKE0000&0&4",
+      "IsForced": false,
+      "PersistedGuid": "00000000-0000-4000-8000-000000000004",
+      "StubInstanceId": "USB\\VID_80EE&PID_CAFE\\FAKESTUB0004"
+    },
+    {
+      "BusId": null,
+      "ClientIPAddress": null,
+      "Description": "Arduino Uno (COM4)",
+      "InstanceId": "USB\\VID_2341&PID_0043\\FAKESERIAL0002",
+      "IsForced": false,
+      "PersistedGuid": "00000000-0000-4000-8000-000000000002",
+      "StubInstanceId": null
+    }
+  ]
+}

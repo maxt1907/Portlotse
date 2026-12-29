@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Portlotse.App.Views.AutoAttachPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Portlotse.App.ViewModels">
+    <Grid Padding="36,24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Uid="AutoAttachPage_Header" Style="{ThemeResource TitleTextBlockStyle}" />
+            <Button
+                x:Uid="AutoAttachPage_Add"
+                Grid.Column="1"
+                AutomationProperties.AutomationId="AddRule"
+                Click="OnAddClick" />
+        </Grid>
+
+        <StackPanel Grid.Row="1" Spacing="4">
+            <ToggleSwitch x:Uid="AutoAttachPage_On" IsOn="{x:Bind ViewModel.IsOn, Mode=TwoWay}" />
+            <TextBlock
+                x:Uid="AutoAttachPage_Hint"
+                Style="{ThemeResource CaptionTextBlockStyle}"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <ListView
+            Grid.Row="2"
+            ItemsSource="{x:Bind ViewModel.Rules}"
+            SelectionMode="None">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.Header>
+                <TextBlock
+                    x:Uid="AutoAttachPage_Empty"
+                    Style="{ThemeResource BodyTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap"
+                    Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
+            </ListView.Header>
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:AutoAttachRuleViewModel">
+                    <Grid Padding="0,8" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock
+                                Text="{x:Bind Details, Mode=OneWay}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextTrimming="CharacterEllipsis" />
+
+                            <!--  One text per color, so theme resources keep working  -->
+                            <TextBlock
+                                Text="{x:Bind StatusText, Mode=OneWay}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                TextWrapping="Wrap"
+                                Visibility="{x:Bind HasNoProblem, Mode=OneWay}" />
+                            <TextBlock
+                                Text="{x:Bind StatusText, Mode=OneWay}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                TextWrapping="Wrap"
+                                Visibility="{x:Bind HasProblem, Mode=OneWay}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Button
+                                x:Uid="RuleRow_Retry"
+                                AutomationProperties.Name="{x:Bind RetryName, Mode=OneWay}"
+                                Command="{x:Bind RetryCommand}"
+                                Visibility="{x:Bind ShowRetry, Mode=OneWay}" />
+                            <Button
+                                x:Uid="RuleRow_Allow"
+                                AutomationProperties.Name="{x:Bind AllowName, Mode=OneWay}"
+                                Command="{x:Bind AllowCommand}"
+                                Visibility="{x:Bind ShowAllow, Mode=OneWay}" />
+                            <Button
+                                x:Uid="RuleRow_Edit"
+                                AutomationProperties.Name="{x:Bind EditName, Mode=OneWay}"
+                                Command="{x:Bind EditCommand}">
+                                <FontIcon Glyph="&#xE70F;" />
+                            </Button>
+                            <Button
+                                x:Uid="RuleRow_Delete"
+                                AutomationProperties.Name="{x:Bind DeleteName, Mode=OneWay}"
+                                Command="{x:Bind DeleteCommand}">
+                                <FontIcon Glyph="&#xE74D;" />
+                            </Button>
+                        </StackPanel>
+
+                        <!--  Without texts, the switch would still reserve the width for them  -->
+                        <ToggleSwitch
+                            Grid.Column="2"
+                            MinWidth="0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Bind EnabledName, Mode=OneWay}"
+                            IsOn="{x:Bind IsEnabled, Mode=TwoWay}"
+                            OffContent=""
+                            OnContent="" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

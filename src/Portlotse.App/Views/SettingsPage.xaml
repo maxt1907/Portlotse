@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Portlotse.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="36,24" Spacing="16" MaxWidth="800" HorizontalAlignment="Left">
+            <TextBlock x:Uid="SettingsPage_Header" Style="{ThemeResource TitleTextBlockStyle}" />
+
+            <InfoBar
+                Severity="Error"
+                IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
+                Title="{x:Bind ViewModel.ErrorTitle, Mode=OneWay}"
+                Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" />
+
+            <TextBlock x:Uid="SettingsPage_AppearanceHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <ComboBox
+                x:Uid="SettingsPage_Language"
+                AutomationProperties.AutomationId="Language"
+                MinWidth="240"
+                SelectedIndex="{x:Bind ViewModel.LanguageIndex, Mode=TwoWay}">
+                <ComboBoxItem x:Uid="SettingsPage_LanguageSystem" />
+                <ComboBoxItem x:Uid="SettingsPage_LanguageEnglish" />
+                <ComboBoxItem x:Uid="SettingsPage_LanguageGerman" />
+            </ComboBox>
+            <InfoBar
+                x:Uid="SettingsPage_RestartRequired"
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.IsRestartRequired, Mode=OneWay}">
+                <InfoBar.ActionButton>
+                    <Button
+                        x:Uid="SettingsPage_RestartNow"
+                        AutomationProperties.AutomationId="RestartNow"
+                        Command="{x:Bind ViewModel.RestartNowCommand}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+            <RadioButtons x:Uid="SettingsPage_Theme" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}">
+                <RadioButton x:Uid="SettingsPage_ThemeSystem" />
+                <RadioButton x:Uid="SettingsPage_ThemeLight" />
+                <RadioButton x:Uid="SettingsPage_ThemeDark" />
+            </RadioButtons>
+
+            <TextBlock x:Uid="SettingsPage_UpdatesHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <StackPanel Spacing="4">
+                <ToggleSwitch
+                    x:Uid="SettingsPage_CheckForUpdates"
+                    AutomationProperties.AutomationId="CheckForUpdates"
+                    IsOn="{x:Bind Updates.CheckOnStartup, Mode=TwoWay}" />
+                <TextBlock
+                    x:Uid="SettingsPage_CheckForUpdatesHint"
+                    Style="{ThemeResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button
+                    x:Uid="SettingsPage_CheckNow"
+                    AutomationProperties.AutomationId="CheckNow"
+                    Command="{x:Bind Updates.CheckNowCommand}" />
+                <ProgressRing
+                    x:Uid="SettingsPage_Checking"
+                    Width="20"
+                    Height="20"
+                    IsActive="{x:Bind Updates.CheckNowCommand.IsRunning, Mode=OneWay}" />
+            </StackPanel>
+            <InfoBar
+                AutomationProperties.AutomationId="CheckResult"
+                SizeChanged="OnCheckResultSizeChanged"
+                IsClosable="False"
+                IsOpen="{x:Bind Updates.IsCheckResultOpen, Mode=OneWay}"
+                Message="{x:Bind Updates.CheckMessage, Mode=OneWay}"
+                Severity="{x:Bind Updates.CheckSeverity, Mode=OneWay}"
+                Title="{x:Bind Updates.CheckTitle, Mode=OneWay}">
+                <InfoBar.Content>
+                    <StackPanel
+                        Margin="0,0,0,16"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{x:Bind Updates.HasFoundUpdate, Mode=OneWay}">
+                        <Button
+                            x:Uid="SettingsPage_UpdateNow"
+                            AutomationProperties.AutomationId="UpdateNow"
+                            Command="{x:Bind Updates.UpdateFoundCommand}"
+                            Style="{ThemeResource AccentButtonStyle}" />
+                        <HyperlinkButton x:Uid="SettingsPage_WhatsNew" Command="{x:Bind Updates.ShowNewsCommand}" />
+                    </StackPanel>
+                </InfoBar.Content>
+            </InfoBar>
+
+            <TextBlock x:Uid="SettingsPage_StartupHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <ToggleSwitch x:Uid="SettingsPage_StartWithWindows" IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}" />
+            <ToggleSwitch
+                x:Uid="SettingsPage_StartMinimized"
+                IsEnabled="{x:Bind ViewModel.StartWithWindows, Mode=OneWay}"
+                IsOn="{x:Bind ViewModel.StartMinimized, Mode=TwoWay}" />
+            <ToggleSwitch x:Uid="SettingsPage_MinimizeToTray" IsOn="{x:Bind ViewModel.MinimizeToTray, Mode=TwoWay}" />
+
+            <TextBlock x:Uid="SettingsPage_DevicesHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <StackPanel Spacing="4">
+                <NumberBox
+                    x:Uid="SettingsPage_PollingInterval"
+                    HorizontalAlignment="Left"
+                    MinWidth="240"
+                    Minimum="{x:Bind ViewModel.MinimumPollingInterval}"
+                    Maximum="{x:Bind ViewModel.MaximumPollingInterval}"
+                    SpinButtonPlacementMode="Inline"
+                    Value="{x:Bind ViewModel.PollingInterval, Mode=TwoWay}" />
+                <TextBlock
+                    x:Uid="SettingsPage_PollingIntervalHint"
+                    Style="{ThemeResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <ToggleSwitch x:Uid="SettingsPage_StartWsl" IsOn="{x:Bind ViewModel.StartWslAutomatically, Mode=TwoWay}" />
+                <TextBlock
+                    x:Uid="SettingsPage_StartWslHint"
+                    Style="{ThemeResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+            <ToggleSwitch x:Uid="SettingsPage_ShowNotifications" IsOn="{x:Bind ViewModel.ShowNotifications, Mode=TwoWay}" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

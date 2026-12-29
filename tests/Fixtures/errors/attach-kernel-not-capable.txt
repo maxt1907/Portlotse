@@ -1,0 +1,2 @@
+usbipd: info: Using WSL distribution 'Ubuntu' to attach; the device will be available in all WSL 2 distributions.
+usbipd: error: WSL kernel is not USBIP capable; update with 'wsl --update'.

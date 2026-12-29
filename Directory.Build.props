@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+
+    <Product>Portlotse</Product>
+    <Company>Portlotse contributors</Company>
+    <Copyright>Copyright (c) Portlotse contributors. MIT License.</Copyright>
+    <!-- Overridden by the release workflow via -p:Version=X.Y.Z -->
+    <Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
+    <!-- The version passed in is shown as is; the SDK would append the full commit hash. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

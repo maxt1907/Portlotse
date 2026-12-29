@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Portlotse.App.Views.SetupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="36,24" Spacing="16" MaxWidth="800" HorizontalAlignment="Left">
+            <TextBlock x:Uid="SetupPage_Header" Style="{ThemeResource TitleTextBlockStyle}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="12" Visibility="{x:Bind ViewModel.ShowProgress, Mode=OneWay}">
+                <ProgressRing IsActive="{x:Bind ViewModel.ShowProgress, Mode=OneWay}" Width="24" Height="24" />
+                <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{ThemeResource BodyTextBlockStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.ShowResult, Mode=OneWay}">
+                <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock Text="{x:Bind ViewModel.Description, Mode=OneWay}" Style="{ThemeResource BodyTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock
+                    x:Uid="SetupPage_NoWinget"
+                    Style="{ThemeResource BodyTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap"
+                    Visibility="{x:Bind ViewModel.ShowNoWingetHint, Mode=OneWay}" />
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button
+                        Style="{ThemeResource AccentButtonStyle}"
+                        Content="{x:Bind ViewModel.WingetButtonText, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind ViewModel.WingetButtonText, Mode=OneWay}"
+                        Command="{x:Bind ViewModel.InstallWithWingetCommand}"
+                        IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.ShowWingetButton, Mode=OneWay}" />
+                    <Button
+                        x:Uid="SetupPage_StartService"
+                        Style="{ThemeResource AccentButtonStyle}"
+                        Command="{x:Bind ViewModel.StartServiceCommand}"
+                        IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.ShowStartServiceButton, Mode=OneWay}" />
+                    <Button
+                        x:Uid="SetupPage_CheckAgain"
+                        Command="{x:Bind ViewModel.CheckAgainCommand}"
+                        IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" />
+                    <ProgressRing
+                        IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
+                        Width="20"
+                        Height="20"
+                        VerticalAlignment="Center" />
+                </StackPanel>
+
+                <HyperlinkButton
+                    x:Uid="SetupPage_ReleasesLink"
+                    NavigateUri="{x:Bind ViewModel.UsbipdReleasesUri}"
+                    Visibility="{x:Bind ViewModel.ShowReleasesLink, Mode=OneWay}" />
+                <HyperlinkButton
+                    x:Uid="SetupPage_WslDocsLink"
+                    NavigateUri="{x:Bind ViewModel.WslInstallDocsUri}"
+                    Visibility="{x:Bind ViewModel.ShowWslDocsLink, Mode=OneWay}" />
+            </StackPanel>
+
+            <InfoBar
+                x:Uid="SetupPage_ErrorBar"
+                Severity="Error"
+                IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

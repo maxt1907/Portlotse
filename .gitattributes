@@ -1,0 +1,9 @@
+# Keep synthetic/real usbipd output byte-exact (CRLF, no normalization).
+tests/Fixtures/*.json -text
+tests/Fixtures/*.txt -text
+tests/Fixtures/errors/*.txt -text
+tests/Fixtures/real/** -text
+tests/Fixtures/github/** -text
+
+# Exactly as published; replaced by .github/scripts/update-usb-ids.ps1.
+assets/usb.ids -text
