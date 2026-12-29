@@ -234,3 +234,10 @@ out\Portlotse.exe --demo
 ## Workflow
 
 Work phase by phase according to `ROADMAP.md`. One branch and one PR per phase; CI must be green; then tick off the phase in the roadmap.
+
+## Git & PR Workflow
+
+- You may commit changes (`git commit`) on a separate feature or fix branch and open or update pull requests.
+- Never commit or push directly to `main` or any other protected branch.
+- Get explicit approval before merging (`git merge` or a PR merge), running `git push --force`, or rewriting history on shared branches.
+- Before committing, review the diff and run relevant tests and linters. Mark skipped or unverified checks as `[Unverified]`.
