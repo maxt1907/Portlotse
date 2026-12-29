@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/maxt1907/Portlotse/compare/v0.3.0...v0.3.1) (2026-12-29)
+
+
+### Other
+
+* initial import of Portlotse ([eef18e8](https://github.com/maxt1907/Portlotse/commit/eef18e827b412edd8396f3386d5f08896a076ec2))
+
 ## [0.3.0](https://github.com/maxt1907/Portlotse/compare/v0.2.0...v0.3.0) (2026-12-23)
 
 
